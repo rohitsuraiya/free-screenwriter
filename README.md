@@ -36,6 +36,15 @@ Repository: https://github.com/rohitsuraiya/free-screenwriter
 - **Shoot** — call sheet generator with print and txt/HTML export
 - Scene numbering toggle, print header/footer and optional print watermark
 
+## Document-editor feel (also free)
+
+- Word-style **ribbon toolbar** with grouped buttons and shortcut hints: File (New, Open/Import, Save/Export, Print/PDF, Share), Edit (Undo, Redo, Find & Replace, Select all), Format (Bold, Italic, Underline, Strikethrough, UPPERCASE, alignment), Element (Scene → Centered), Insert (new scene, character cue, CUT TO:, note) and View (zoom, dark mode, focus mode, fullscreen, shortcuts)
+- **Create Project opens a whole new browser tab** with a fresh blank project (template included), like a new document window; popup-blocked browsers fall back to creating it in the same tab. In-app **document tabs** above the workspace switch between open projects; closing a tab keeps the project
+- **Fast keyboard shortcuts** — Enter for next element, Tab to change type, `Alt+1–7` for element types, `Ctrl+Enter` new scene, `Ctrl+B/I/U` formatting, `Ctrl+Z/Y` undo/redo, `Ctrl+S` save/export, `Ctrl+P` print, `Ctrl+F/H` find & replace, `Ctrl+Shift+N` new project in a new tab, `Ctrl+D` duplicate, `?` opens the shortcuts panel (Cmd works instead of Ctrl on Mac)
+- Rich formatting (bold/italic/underline/strikethrough/alignment) is saved with the project; pasted text is cleaned to plain text and only safe formatting tags are kept
+- Ruler (inch/cm), visual page-break spacing, document title in the app bar, and a status bar with page count, word count, language and a zoom slider (zoom is remembered)
+- Focus mode hides the side panels; projects created in another tab sync in when you are not typing
+
 ## Pricing
 
 | Plan | Price | Features |
@@ -62,4 +71,4 @@ The site will be public at `https://<username>.github.io/free-screenwriter/`.
 
 MIT — see [LICENSE](LICENSE).
 
-> Free Screenwriter is an original project with original code, branding and design. It is not affiliated with WriterDuet.
+> Free Screenwriter is an original project with original code, branding and design. It is not affiliated with WriterDuet, StudioBinder or Microsoft.
