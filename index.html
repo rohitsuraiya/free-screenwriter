@@ -67,7 +67,7 @@ body:not(.light) .project.active{background:#2e1065;color:#ede9fe}
 input,select,textarea{background:var(--input);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:9px 11px;font:inherit;width:100%;margin:4px 0 10px}
 label{font-size:12.5px;color:var(--muted2);font-weight:750;text-transform:uppercase;letter-spacing:.05em}
 #title{width:100%;background:transparent;border:0;color:var(--text);font-size:25px;font-weight:850;letter-spacing:-.02em;padding:2px 0 10px;outline:none;margin:0}
-.page{background:var(--page);color:var(--pageink);border-radius:6px;padding:56px 66px;min-height:660px;max-width:820px;margin:0 auto;font-family:"Courier Prime",Courier,monospace;font-size:16px;line-height:1.45;box-shadow:0 16px 44px rgba(15,23,42,.22)}
+.page{background:var(--page);color:var(--pageink);border-radius:6px;padding:56px 66px;min-height:660px;max-width:820px;margin:0 auto;font-family:var(--script-font,"Courier Prime",Courier,monospace);font-size:16px;line-height:1.45;box-shadow:0 16px 44px rgba(15,23,42,.22)}
 .el{outline:none;white-space:pre-wrap;min-height:1.45em;margin:0 0 14px;border-radius:4px}
 .el:focus{background:rgba(109,40,217,.05)}
 .el:empty:before{content:attr(data-ph);color:#b6b6b6}
@@ -170,6 +170,15 @@ table.prod{width:100%;border-collapse:collapse;font-size:14px}table.prod th,tabl
 .shotgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}.shot{border:1px solid var(--border);border-radius:16px;padding:14px;background:var(--panel)}.shot .frame{aspect-ratio:16/9;border-radius:10px;background:linear-gradient(135deg,#2b3442,#141a23);display:flex;align-items:center;justify-content:center;color:#cbd5e1;font-weight:800;margin-bottom:10px;text-align:center;padding:10px}
 .schedrow{display:flex;gap:10px;align-items:center;border:1px solid var(--border);border-radius:14px;padding:12px;margin:10px 0;background:var(--panel)}.schedrow .grow{flex:1}.schedrow input{width:110px}
 #printHeader,#printFooter,#watermark{display:none}
+.bar-row{display:grid;grid-template-columns:minmax(120px,220px) 1fr 90px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.bar-track{height:16px;background:var(--panel2);border:1px solid var(--border);border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--brand),var(--brand2));border-radius:999px;min-width:2px}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.stat-box{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:14px}.stat-box b{font-size:24px;display:block}
+.beat-row{display:grid;grid-template-columns:minmax(150px,240px) 1fr;gap:12px;border-bottom:1px solid var(--border);padding:10px 0}
+#translitPreview{min-height:44px;background:var(--panel);border:1px dashed var(--border);border-radius:10px;padding:10px;margin:6px 0 10px;font-size:18px}
+.page[dir=rtl] .el{text-align:right}.page[dir=rtl] .character,.page[dir=rtl] .dialogue,.page[dir=rtl] .paren{margin-left:auto;margin-right:auto;text-align:center}
+@media(max-width:640px){.bar-row{grid-template-columns:1fr}.beat-row{grid-template-columns:1fr}}
 @media print{#printHeader{display:block;position:fixed;top:0;left:0;right:0;text-align:center;font-family:Courier,monospace;color:#333}#printFooter{display:block;position:fixed;bottom:0;left:0;right:0;text-align:center;font-family:Courier,monospace;color:#333}#watermark{display:block;position:fixed;top:42%;left:0;right:0;text-align:center;font-size:54px;font-weight:900;color:rgba(0,0,0,.08);transform:rotate(-24deg);pointer-events:none}.modulebar{display:none!important}
 @media print{header,.hero,.strip,.workspace-head,.appbar,.side,.right,.toolbar,.statusbar,.noprint,footer,#tab-features,#tab-pricing{display:none!important}
 body{background:#fff}.workspace-wrap{padding:0;background:#fff}.app{border:0;box-shadow:none;border-radius:0}.grid{display:block}.center{padding:0;background:#fff}#title{display:none}
@@ -201,7 +210,7 @@ body{background:#fff}.workspace-wrap{padding:0;background:#fff}.app{border:0;box
     <div class="fineprint">Works in your browser · Auto-saves as you write · Open source</div>
   </div>
   <div class="strip">
-    <span><b>✓</b> Write</span><span><b>✓</b> Outline cards</span><span><b>✓</b> Breakdown</span><span><b>✓</b> Storyboard shots</span><span><b>✓</b> Schedule</span><span><b>✓</b> Call sheets</span><span><b>✓</b> All free</span>
+    <span><b>✓</b> Write</span><span><b>✓</b> Outline cards</span><span><b>✓</b> Breakdown</span><span><b>✓</b> Storyboard shots</span><span><b>✓</b> Schedule</span><span><b>✓</b> Call sheets</span><span><b>✓</b> Indian languages</span><span><b>✓</b> Final Draft FDX</span><span><b>✓</b> Reports &amp; beats</span><span><b>✓</b> All free</span>
   </div>
 
   <div class="workspace-wrap" id="workspace">
@@ -231,6 +240,9 @@ body{background:#fff}.workspace-wrap{padding:0;background:#fff}.app{border:0;box
           <button data-view="notes" onclick="showView('notes')">Notes</button>
           <button data-view="snapshots" onclick="showView('snapshots')">Snapshots</button>
           <button data-view="find" onclick="showView('find')">Find &amp; replace</button>
+          <button data-view="reports" onclick="showView('reports')">Reports</button>
+          <button data-view="beats" onclick="showView('beats')">Story beats</button>
+          <button data-view="stats" onclick="showView('stats')">Statistics</button>
         </div>
       </div>
 
@@ -246,6 +258,19 @@ body{background:#fff}.workspace-wrap{padding:0;background:#fff}.app{border:0;box
               <button onclick="renameProject()">Rename</button>
               <button onclick="duplicateProject()">Duplicate</button>
               <button onclick="deleteProject()">Delete</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Language &amp; typing</h3>
+            <label>Script language</label>
+            <select id="langSel" onchange="setLanguage(this.value)"></select>
+            <p class="muted" style="font-size:13.5px">Sets editor language, direction (Urdu is right-to-left) and Indic font fallbacks. Your keyboard / IME types the script directly.</p>
+            <label>Hinglish → Hindi helper</label>
+            <textarea id="translitInput" rows="3" placeholder="Type Roman Hindi, e.g. mera naam Rohit hai, mujhe kahani likhni hai" oninput="updateTranslit()"></textarea>
+            <div id="translitPreview" lang="hi" dir="ltr">देवनागरी preview will appear here</div>
+            <div class="toolbar" style="margin:0">
+              <button onclick="insertTranslit()">Insert into script</button>
+              <button onclick="copyTranslit()">Copy Hindi</button>
             </div>
           </div>
           <div class="card">
@@ -265,7 +290,7 @@ body{background:#fff}.workspace-wrap{padding:0;background:#fff}.app{border:0;box
 
           <div class="ribbon noprint" id="ribbon" aria-label="Editor ribbon">
             <div class="rgroup"><div class="btns">
-              <button class="rbtn wide" onclick="newProjectInNewTab()" title="New project in a whole new tab (Ctrl+Shift+N)"><span class=ic>📄</span>New<small>Ctrl+Shift+N</small></button><button class="rbtn " onclick="importFile()" title="Open / import .txt, .fountain or .json"><span class=ic>📂</span>Open</button><button class="rbtn " onclick="exportText()" title="Save / export .txt (Ctrl+S)"><span class=ic>💾</span>Save<small>Ctrl+S</small></button><button class="rbtn " onclick="window.print()" title="Print / Save PDF (Ctrl+P)"><span class=ic>🖨</span>Print<small>Ctrl+P</small></button><button class="rbtn " onclick="shareLink()" title="Share"><span class=ic>🔗</span>Share</button>
+              <button class="rbtn wide" onclick="newProjectInNewTab()" title="New project in a whole new tab (Ctrl+Shift+N)"><span class=ic>📄</span>New<small>Ctrl+Shift+N</small></button><button class="rbtn " onclick="importFile()" title="Open / import .txt, .fountain, .json, .fdx or .html"><span class=ic>📂</span>Open</button><button class="rbtn " onclick="exportText()" title="Save / export .txt (Ctrl+S)"><span class=ic>💾</span>Save<small>Ctrl+S</small></button><button class="rbtn " onclick="window.print()" title="Print / Save PDF (Ctrl+P)"><span class=ic>🖨</span>Print<small>Ctrl+P</small></button><button class="rbtn " onclick="shareLink()" title="Share"><span class=ic>🔗</span>Share</button><button class="rbtn " onclick="exportFdx()" title="Export Final Draft .fdx"><span class=ic>🎞</span>FDX</button>
             </div><div class="glabel">File</div></div>
             <div class="rgroup"><div class="btns">
               <button class="rbtn " onclick="undoEdit()" title="Undo"><span class=ic>↩</span>Undo<small>Ctrl+Z</small></button><button class="rbtn " onclick="redoEdit()" title="Redo"><span class=ic>↪</span>Redo<small>Ctrl+Y</small></button><button class="rbtn " onclick="openFind(false)" title="Find"><span class=ic>🔍</span>Find<small>Ctrl+F</small></button><button class="rbtn " onclick="openFind(true)" title="Replace"><span class=ic>⇄</span>Replace<small>Ctrl+H</small></button><button class="rbtn " onclick="selectAllPage()" title="Select all"><span class=ic>▦</span>Select all<small>Ctrl+A</small></button>
@@ -278,6 +303,9 @@ body{background:#fff}.workspace-wrap{padding:0;background:#fff}.app{border:0;box
               <button class="rbtn wide" onclick="insertScene()" title="Insert new scene heading (Ctrl+Enter)"><span class=ic>🎬</span>Scene<small>Ctrl+Enter</small></button><button class="rbtn " onclick="insertElement('character','')" title="Character"><span class=ic>👤</span>Character</button><button class="rbtn " onclick="insertTransition()" title="CUT TO:"><span class=ic>➡</span>CUT TO:</button><button class="rbtn " onclick="insertNote()" title="Note"><span class=ic>📝</span>Note</button>
             </div><div class="glabel">Insert</div></div>
             <div class="rgroup"><div class="btns">
+              <button class="rbtn " onclick="showView('reports')" title="Character and location reports"><span class=ic>▥</span>Reports</button><button class="rbtn " onclick="showView('beats')" title="Story beats"><span class=ic>♡</span>Beats</button><button class="rbtn " onclick="showView('stats')" title="Statistics report"><span class=ic>📊</span>Stats</button><button class="rbtn " onclick="document.getElementById('langSel').focus()" title="Language and Indian-language typing"><span class=ic>अ</span>Language</button>
+            </div><div class="glabel">Reports</div></div>
+            <div class="rgroup"><div class="btns">
               <button class="rbtn " onclick="setZoom((store.zoom||100)-10)" title="Zoom out"><span class=ic>−</span>Zoom out</button><button class="rbtn " onclick="setZoom(100)" title="Zoom"><span class=ic>100%</span>Zoom</button><button class="rbtn " onclick="setZoom((store.zoom||100)+10)" title="Zoom in"><span class=ic>+</span>Zoom in</button><button class="rbtn " onclick="toggleTheme()" title="Dark mode"><span class=ic>◐</span>Dark mode</button><button class="rbtn " onclick="toggleFocus()" title="Focus"><span class=ic>◎</span>Focus</button><button class="rbtn " onclick="toggleFullscreen()" title="Fullscreen"><span class=ic>⛶</span>Fullscreen</button><button class="rbtn " onclick="toggleShortcuts(true)" title="Shortcuts"><span class=ic>⌨</span>Shortcuts<small>?</small></button>
             </div><div class="glabel">View</div></div>
           </div>
@@ -289,7 +317,7 @@ body{background:#fff}.workspace-wrap{padding:0;background:#fff}.app{border:0;box
             <div class="ruler noprint" id="ruler" title="Ruler — click to switch inch / cm"><div class="marks" id="rulerMarks"></div><span class="unit" id="rulerUnit">in</span></div>
             <div class="page" id="page"></div>
             <div class="statusbar noprint"><div class="stats" id="stats"></div>
-              <div class="zoomctl"><span id="statusPage">Page 1</span><span>English</span>
+              <div class="zoomctl"><span id="statusPage">Page 1</span><span id="statusLang">English</span>
               <button class="chip" onclick="setZoom((store.zoom||100)-10)" title="Zoom out">−</button>
               <input type="range" id="zoomSlider" min="60" max="160" step="5" value="100" aria-label="Zoom">
               <button class="chip" onclick="setZoom((store.zoom||100)+10)" title="Zoom in">+</button>
@@ -334,16 +362,32 @@ body{background:#fff}.workspace-wrap{padding:0;background:#fff}.app{border:0;box
             <div class="toolbar"><button onclick="exportCallSheet('txt')">Export call sheet .txt</button><button onclick="exportCallSheet('html')">Export call sheet .html</button><button onclick="window.print()">Print</button></div>
           </div>
 
+          <div id="view-reports" class="hidden"><h3>Character &amp; location reports</h3><p class="muted">Generated from your script. Export either report as CSV or HTML.</p>
+            <h4>Character report</h4><div style="overflow:auto"><table class="prod"><thead><tr><th>Character</th><th>Scenes</th><th>Dialogue lines</th><th>Dialogue words</th><th>First scene</th><th>Last scene</th></tr></thead><tbody id="charReportBody"></tbody></table></div>
+            <div class="toolbar"><button onclick="exportReport('character','csv')">Character CSV</button><button onclick="exportReport('character','html')">Character HTML</button></div>
+            <h4>Location report</h4><div style="overflow:auto"><table class="prod"><thead><tr><th>Location</th><th>Scenes</th><th>INT/EXT</th><th>Day/Night</th><th>Characters</th></tr></thead><tbody id="locReportBody"></tbody></table></div>
+            <div class="toolbar"><button onclick="exportReport('location','csv')">Location CSV</button><button onclick="exportReport('location','html')">Location HTML</button></div>
+          </div>
+
+          <div id="view-beats" class="hidden"><h3>Story beats</h3><p class="muted">Pick a beat template, assign beats to scenes (also on index cards), and review the beat sheet.</p>
+            <label>Beat template</label><select id="beatTemplateSel" onchange="setBeatTemplate(this.value)"></select>
+            <h4>Assign beats to scenes</h4><div id="beatAssign"></div>
+            <h4>Beat sheet</h4><div id="beatSheet"></div>
+          </div>
+
+          <div id="view-stats" class="hidden"><h3>Statistics report</h3><p class="muted">Dialogue vs action, scene lengths, speaking share, locations and runtime by thirds.</p><div id="statsReport"></div></div>
+
           <div id="printHeader"></div><div id="watermark"></div><div id="printFooter"></div>
           <div class="toolbar noprint" style="margin-top:18px">
             <button onclick="shareLink()">Share by link</button>
             <button onclick="exportText()">Export .txt</button>
             <button onclick="exportFountain()">Export .fountain</button>
+            <button onclick="exportFdx()">Export .fdx (Final Draft)</button>
             <button onclick="exportHtml()">Export .html</button>
             <button onclick="exportJson()">JSON backup</button>
             <button onclick="window.print()">Print / Save PDF</button>
-            <button onclick="importFile()">Import .txt / .fountain / .json</button>
-            <input type="file" id="file" accept=".txt,.fountain,.json" class="hidden">
+            <button onclick="importFile()">Import .txt / .fountain / .json / .fdx / .html</button>
+            <input type="file" id="file" accept=".txt,.fountain,.json,.fdx,.html,.htm" class="hidden">
           </div>
           <p class="muted noprint" style="font-size:14px">Fast writing: <b>Enter</b> next element · <b>Tab</b> change type · <b>Alt+1–7</b> element · <b>Ctrl+Enter</b> new scene · <b>Ctrl+B/I/U</b> format · <b>Ctrl+S</b> save · <b>Ctrl+Shift+N</b> new project in a new tab · <b>?</b> all shortcuts.</p>
         </section>
@@ -361,6 +405,10 @@ body{background:#fff}.workspace-wrap{padding:0;background:#fff}.app{border:0;box
             <button class="toolbtn" onclick="showModule('visualize')">Storyboard / shots <span>→</span></button>
             <button class="toolbtn" onclick="showModule('plan')">Shooting schedule <span>→</span></button>
             <button class="toolbtn" onclick="showModule('shoot')">Call sheet <span>→</span></button>
+            <button class="toolbtn" onclick="showView('reports')">Character / location reports <span>→</span></button>
+            <button class="toolbtn" onclick="showView('beats')">Story beats <span>→</span></button>
+            <button class="toolbtn" onclick="showView('stats')">Statistics report <span>→</span></button>
+            <button class="toolbtn" onclick="exportFdx()">Export Final Draft FDX <span>↓</span></button>
             <button class="toolbtn" onclick="exportFountain()">Export Fountain <span>↓</span></button>
           </div>
         </aside>
@@ -404,7 +452,10 @@ body{background:#fff}.workspace-wrap{padding:0;background:#fff}.app{border:0;box
         <tr><td>Breakdown, storyboard, schedule, call sheets</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
         <tr><td>Templates, cards, characters, notes</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
         <tr><td>Revision snapshots &amp; share links</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
-        <tr><td>Export PDF, Fountain, HTML, JSON</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+        <tr><td>Indian &amp; international language typing + Hinglish helper</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+        <tr><td>Final Draft FDX import &amp; export, HTML import</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+        <tr><td>Character/location reports, story beats, statistics</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+        <tr><td>Export PDF, Fountain, HTML, JSON, FDX</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
         <tr><td>Price</td><td><b>$0</b></td><td><b>$0</b></td></tr>
       </table>
     </div>
@@ -438,13 +489,13 @@ body{background:#fff}.workspace-wrap{padding:0;background:#fff}.app{border:0;box
 <footer>
   <div class="logo"><span class="mark">✎</span>Free<span>Screenwriter</span></div>
   <div>Write freely. Every feature, for everyone, at no cost.</div>
-  <div style="margin-top:10px;font-size:13.5px;opacity:.75">Free Screenwriter is an original, open-source project. Not affiliated with WriterDuet, StudioBinder or Microsoft.</div>
+  <div style="margin-top:10px;font-size:13.5px;opacity:.75">Free Screenwriter is an original, open-source project. Not affiliated with WriterDuet, StudioBinder, Microsoft or Scrite.</div>
 </footer>
 <script>
 "use strict";
 var TYPES=[["scene","Scene Heading"],["action","Action"],["character","Character"],["dialogue","Dialogue"],["paren","Parenthetical"],["transition","Transition"],["center","Centered"]];
 var NEXT={scene:"action",action:"action",character:"dialogue",dialogue:"action",paren:"dialogue",transition:"scene",center:"action"};
-var FEATURES=["Unlimited projects","Templates: feature film, short film, TV episode, stage play, audio drama / podcast, comic","Industry screenplay formatting","Index-card outline board with editable card notes","Characters panel with dialogue counts","Notes and comments per project","Revision snapshots — save, restore, delete","Find and replace","Title page: author, contact, draft date","Share by link (script encoded in the URL)","Light and dark editor themes","Page count and runtime estimate","Character and location autocomplete suggestions","Duplicate, rename and delete projects","Export .txt, Fountain, HTML and JSON backup","Import .txt, Fountain and JSON","Print / Save as PDF","Auto-save in your browser","Script breakdown table with props/notes + CSV export","Storyboard & shot list per scene","Shooting schedule with shoot days + CSV export","Call sheet generator (print / txt / HTML)","Scene numbering toggle, print header/footer & watermark","No account, no page limit — production suite included free","Document-style ribbon toolbar: File, Edit, Format, Element, Insert, View","Fast keyboard shortcuts with a shortcuts panel (press ?)","Bold, italic, underline, strikethrough, uppercase and alignment","Undo / redo history, zoom, ruler, focus mode and fullscreen","New project opens in a whole new browser tab, plus in-app document tabs"];
+var FEATURES=["Unlimited projects","Templates: feature film, short film, TV episode, stage play, audio drama / podcast, comic","Industry screenplay formatting","Index-card outline board with editable card notes","Characters panel with dialogue counts","Notes and comments per project","Revision snapshots — save, restore, delete","Find and replace","Title page: author, contact, draft date","Share by link (script encoded in the URL)","Light and dark editor themes","Page count and runtime estimate","Character and location autocomplete suggestions","Duplicate, rename and delete projects","Export .txt, Fountain, HTML and JSON backup","Import .txt, Fountain and JSON","Print / Save as PDF","Auto-save in your browser","Script breakdown table with props/notes + CSV export","Storyboard & shot list per scene","Shooting schedule with shoot days + CSV export","Call sheet generator (print / txt / HTML)","Scene numbering toggle, print header/footer & watermark","No account, no page limit — production suite included free","Document-style ribbon toolbar: File, Edit, Format, Element, Insert, View","Fast keyboard shortcuts with a shortcuts panel (press ?)","Bold, italic, underline, strikethrough, uppercase and alignment","Undo / redo history, zoom, ruler, focus mode and fullscreen","New project opens in a whole new browser tab, plus in-app document tabs","Indian & international language typing: Hindi, Tamil, Telugu, Kannada, Malayalam, Bengali, Marathi, Punjabi, Gujarati, Urdu (RTL) and more","Hinglish to Devanagari transliteration helper with one-click insert","Final Draft FDX import and export, plus HTML script import","Character report and location report with CSV / HTML export","Per-character notes and scene notes in outline and cards","Custom story beats: Three-Act, eight-beat and Hero\u2019s Journey templates with beat sheet","Statistics report: dialogue vs action, scene-length chart, speaking share, runtime by thirds"];
 var TEMPLATES={
  feature:{label:"Feature film",title:"Untitled Feature",els:[["center","FADE IN:"],["scene","INT. LOCATION - DAY"],["action","Introduce your hero in their ordinary world."],["character","HERO"],["dialogue","Today changes everything."],["transition","CUT TO:"],["scene","EXT. LOCATION - NIGHT"],["action","The journey begins."]]},
  short:{label:"Short film",title:"Untitled Short",els:[["scene","INT. ROOM - DAY"],["action","One place, one problem, one choice."],["character","LEAD"],["dialogue","I have five minutes to decide."],["transition","FADE OUT."]]},
@@ -454,8 +505,8 @@ var TEMPLATES={
  comic:{label:"Comic",title:"Untitled Comic",els:[["scene","PAGE 1, PANEL 1"],["action","Wide panel: the city at dawn."],["character","HERO (CAPTION)"],["dialogue","Every city hides a secret."],["scene","PAGE 1, PANEL 2"],["action","Close on a mysterious door."]]}
 };
 function newId(){return "p"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
-function blankProject(t){var tpl=TEMPLATES[t]||TEMPLATES.feature;return{id:newId(),title:tpl.title,template:t||"feature",author:"",contact:"",draftDate:new Date().toISOString().slice(0,10),els:JSON.parse(JSON.stringify(tpl.els)),notes:[],snapshots:[],cardNotes:{},breakdownNotes:{},shots:{},scheduleOrder:[],scheduleDays:{},callSheet:{},header:"",footer:"",watermark:"",sceneNumbers:true};}
-function normalize(p){p=p||{};p.id=p.id||newId();p.title=p.title||"Untitled Screenplay";p.author=p.author||"";p.contact=p.contact||"";p.draftDate=p.draftDate||"";p.template=p.template||"feature";p.els=Array.isArray(p.els)&&p.els.length?p.els:[["scene","INT. "]];p.els=p.els.map(function(e){e=Array.isArray(e)?e:["action",String(e||"")];var t=TYPES.some(function(x){return x[0]===e[0];})?e[0]:"action";var out=[t,String(e[1]==null?"":e[1])];if(e[2]||e[3]){out[2]=e[2]?String(e[2]):"";out[3]=["left","center","right"].indexOf(e[3])>=0?e[3]:"";}return out;});p.notes=Array.isArray(p.notes)?p.notes:[];p.snapshots=Array.isArray(p.snapshots)?p.snapshots:[];p.cardNotes=p.cardNotes||{};p.breakdownNotes=p.breakdownNotes||{};p.shots=p.shots||{};p.scheduleOrder=Array.isArray(p.scheduleOrder)?p.scheduleOrder:[];p.scheduleDays=p.scheduleDays||{};p.callSheet=p.callSheet||{};p.header=p.header||"";p.footer=p.footer||"";p.watermark=p.watermark||"";if(p.sceneNumbers===undefined)p.sceneNumbers=true;return p;}
+function blankProject(t){var tpl=TEMPLATES[t]||TEMPLATES.feature;return{id:newId(),title:tpl.title,template:t||"feature",author:"",contact:"",draftDate:new Date().toISOString().slice(0,10),els:JSON.parse(JSON.stringify(tpl.els)),notes:[],snapshots:[],cardNotes:{},breakdownNotes:{},shots:{},scheduleOrder:[],scheduleDays:{},callSheet:{},header:"",footer:"",watermark:"",sceneNumbers:true,language:"en",characterNotes:{},beatTemplate:"three",sceneBeats:{}};}
+function normalize(p){p=p||{};p.id=p.id||newId();p.title=p.title||"Untitled Screenplay";p.author=p.author||"";p.contact=p.contact||"";p.draftDate=p.draftDate||"";p.template=p.template||"feature";p.els=Array.isArray(p.els)&&p.els.length?p.els:[["scene","INT. "]];p.els=p.els.map(function(e){e=Array.isArray(e)?e:["action",String(e||"")];var t=TYPES.some(function(x){return x[0]===e[0];})?e[0]:"action";var out=[t,String(e[1]==null?"":e[1])];if(e[2]||e[3]){out[2]=e[2]?String(e[2]):"";out[3]=["left","center","right"].indexOf(e[3])>=0?e[3]:"";}return out;});p.notes=Array.isArray(p.notes)?p.notes:[];p.snapshots=Array.isArray(p.snapshots)?p.snapshots:[];p.cardNotes=p.cardNotes||{};p.breakdownNotes=p.breakdownNotes||{};p.shots=p.shots||{};p.scheduleOrder=Array.isArray(p.scheduleOrder)?p.scheduleOrder:[];p.scheduleDays=p.scheduleDays||{};p.callSheet=p.callSheet||{};p.header=p.header||"";p.footer=p.footer||"";p.watermark=p.watermark||"";if(p.sceneNumbers===undefined)p.sceneNumbers=true;p.language=p.language||"en";p.characterNotes=p.characterNotes||{};p.beatTemplate=p.beatTemplate||"three";p.sceneBeats=p.sceneBeats||{};return p;}
 var store;
 try{store=JSON.parse(localStorage.getItem("free-screenwriter")||"null");}catch(e){store=null;}
 if(!store||!Array.isArray(store.projects)||!store.projects.length){store={active:0,theme:"light",projects:[normalize({title:"The Necklace",els:[["scene","INT. MODEST PARIS APARTMENT - DAY"],["action","MATILDA LOISEL sits at a plain wooden table, dreaming of a life of luxury she does not have."],["character","HUSBAND"],["dialogue","Look — an invitation to the Minister's grand party!"],["character","MATILDA"],["paren","sadly"],["dialogue","But I have no proper dress to wear."],["transition","CUT TO:"]]})]};}
@@ -479,10 +530,10 @@ function elData(el){var text=el.textContent;var html=sanitizeHtml(el.innerHTML);
  if(hasTags||align)return[typeOf(el),text,hasTags?html:"",align];
  return[typeOf(el),text];}
 function syncSilent(){var p=proj();p.title=titleEl.value;p.author=document.getElementById("author").value;p.contact=document.getElementById("contact").value;p.draftDate=document.getElementById("draftDate").value;var _h=document.getElementById("printHeaderInput");if(_h){p.header=_h.value;p.footer=document.getElementById("printFooterInput").value;p.watermark=document.getElementById("watermarkInput").value;p.sceneNumbers=document.getElementById("sceneNumbers").checked;}p.els=[].map.call(page.children,elData);}
-function sync(){syncSilent();save();scheduleHistory();if(currentView==="cards")renderCards();if(currentView==="characters")renderCharacters();if(currentView==="breakdown")renderBreakdown();if(currentView==="visualize")renderVisualize();if(currentView==="plan")renderPlan();if(currentView==="shoot")renderShoot();}
+function sync(){syncSilent();save();scheduleHistory();if(currentView==="cards")renderCards();if(currentView==="characters")renderCharacters();if(currentView==="breakdown")renderBreakdown();if(currentView==="visualize")renderVisualize();if(currentView==="plan")renderPlan();if(currentView==="shoot")renderShoot();if(currentView==="reports")renderReports();if(currentView==="beats")renderBeats();if(currentView==="stats")renderStatistics();}
 function showTab(name){document.querySelectorAll("nav button[data-tab]").forEach(function(b){b.classList.toggle("active",b.dataset.tab===name);});["write","features","pricing"].forEach(function(t){document.getElementById("tab-"+t).classList.toggle("hidden",t!==name);});window.scrollTo({top:0,behavior:"smooth"});}
 document.querySelectorAll("nav button[data-tab]").forEach(function(b){b.onclick=function(){showTab(b.dataset.tab);};});
-function showView(v){currentView=v;document.querySelectorAll("#viewBar button").forEach(function(b){b.classList.toggle("on",b.dataset.view===v);});["editor","cards","characters","notes","snapshots","find","breakdown","visualize","plan","shoot"].forEach(function(x){document.getElementById("view-"+x).classList.toggle("hidden",x!==v);});if(v==="cards")renderCards();if(v==="characters")renderCharacters();if(v==="notes")renderNotes();if(v==="snapshots")renderSnapshots();if(v==="breakdown")renderBreakdown();if(v==="visualize")renderVisualize();if(v==="plan")renderPlan();if(v==="shoot")renderShoot();var mod={editor:"write",cards:"write",characters:"write",notes:"write",snapshots:"write",find:"write",breakdown:"breakdown",visualize:"visualize",plan:"plan",shoot:"shoot"}[v];document.querySelectorAll("#moduleBar button").forEach(function(b){b.classList.toggle("on",b.dataset.module===mod);});}
+function showView(v){currentView=v;document.querySelectorAll("#viewBar button").forEach(function(b){b.classList.toggle("on",b.dataset.view===v);});["editor","cards","characters","notes","snapshots","find","breakdown","visualize","plan","shoot","reports","beats","stats"].forEach(function(x){document.getElementById("view-"+x).classList.toggle("hidden",x!==v);});if(v==="cards")renderCards();if(v==="characters")renderCharacters();if(v==="notes")renderNotes();if(v==="snapshots")renderSnapshots();if(v==="breakdown")renderBreakdown();if(v==="visualize")renderVisualize();if(v==="plan")renderPlan();if(v==="shoot")renderShoot();if(v==="reports")renderReports();if(v==="beats")renderBeats();if(v==="stats")renderStatistics();var mod={editor:"write",cards:"write",characters:"write",notes:"write",snapshots:"write",find:"write",breakdown:"breakdown",visualize:"visualize",plan:"plan",shoot:"shoot",reports:"write",beats:"write",stats:"write"}[v];document.querySelectorAll("#moduleBar button").forEach(function(b){b.classList.toggle("on",b.dataset.module===mod);});}
 function showModule(m){showTab("write");showView(m==="write"?"editor":m);document.getElementById("workspace").scrollIntoView({behavior:"smooth"});}
 function toggleTheme(){store.theme=store.theme==="light"?"dark":"light";applyTheme();save();}
 function applyTheme(){document.body.classList.toggle("light",store.theme==="light");document.getElementById("themeBtn").textContent=store.theme==="light"?"Dark editor":"Light editor";}
@@ -509,7 +560,7 @@ function knownCharacters(){var s={};proj().els.forEach(function(e){if(e[0]==="ch
 function knownLocations(){var s={};proj().els.forEach(function(e){if(e[0]==="scene"){var m=e[1].replace(/^(INT\.|EXT\.|INT\/EXT\.|SFX:)\s*/i,"").split(" - ")[0].trim();if(m)s[m.toUpperCase()]=1;}});return Object.keys(s).sort();}
 function renderSuggest(){var box=document.getElementById("suggest");var el=document.activeElement;box.innerHTML="";if(!el||!el.classList||!el.classList.contains("el"))return;var t=typeOf(el);var list=t==="character"?knownCharacters():(t==="scene"?knownLocations():[]);var cur=el.textContent.trim().toUpperCase();
  list.filter(function(x){return x!==cur&&(!cur||x.indexOf(cur.replace(/^(INT\.|EXT\.)\s*/,""))===0);}).slice(0,8).forEach(function(x){var b=document.createElement("button");b.className="chip";b.textContent=x;b.onclick=function(){el.textContent=t==="scene"?(cur.indexOf("EXT")===0?"EXT. ":"INT. ")+x:x;sync();el.focus();placeEnd(el);};box.appendChild(b);});}
-function render(){var p=proj();titleEl.value=p.title;document.getElementById("author").value=p.author;document.getElementById("contact").value=p.contact;document.getElementById("draftDate").value=p.draftDate;document.getElementById("printHeaderInput").value=p.header||"";document.getElementById("printFooterInput").value=p.footer||"";document.getElementById("watermarkInput").value=p.watermark||"";document.getElementById("sceneNumbers").checked=p.sceneNumbers!==false;page.innerHTML="";p.els.forEach(function(e){page.appendChild(makeEl(e[0],e[1],e[2],e[3]));});renderToolbar();renderProjects();renderStats();renderOutline();renderTitlePage();renderCards();renderCharacters();renderNotes();renderSnapshots();renderBreakdown();renderVisualize();renderPlan();renderShoot();renderPrintExtras();}
+function render(){var p=proj();titleEl.value=p.title;document.getElementById("author").value=p.author;document.getElementById("contact").value=p.contact;document.getElementById("draftDate").value=p.draftDate;document.getElementById("printHeaderInput").value=p.header||"";document.getElementById("printFooterInput").value=p.footer||"";document.getElementById("watermarkInput").value=p.watermark||"";document.getElementById("sceneNumbers").checked=p.sceneNumbers!==false;page.innerHTML="";p.els.forEach(function(e){page.appendChild(makeEl(e[0],e[1],e[2],e[3]));});renderToolbar();renderProjects();renderStats();renderOutline();renderTitlePage();renderCards();renderCharacters();renderNotes();renderSnapshots();renderBreakdown();renderVisualize();renderPlan();renderShoot();renderReports();renderBeats();renderStatistics();applyLanguage();renderPrintExtras();}
 function renderProjects(){renderProjectTabs();var at=document.getElementById("appTitle");if(at&&document.activeElement!==at)at.value=proj().title||"Untitled";document.getElementById("projects").innerHTML=store.projects.map(function(p,i){return'<button class="project '+(i===store.active?"active":"")+'" onclick="openProject('+i+')">'+esc(p.title||"Untitled")+'<br><small class="muted">'+esc((TEMPLATES[p.template]||{}).label||"Script")+"</small></button>";}).join("");}
 function openProject(i){syncSilent();store.active=i;ensureTab(proj().id);save();render();resetHistory();}
 function newProject(){syncSilent();var t=document.getElementById("templateSel").value;store.projects.push(blankProject(t));store.active=store.projects.length-1;ensureTab(proj().id);save();render();showView("editor");resetHistory();}
@@ -517,13 +568,14 @@ function renameProject(){var n=prompt("Project title",proj().title);if(n){proj()
 function duplicateProject(){syncSilent();var copy=normalize(JSON.parse(JSON.stringify(proj())));copy.title=copy.title+" (copy)";copy.id=newId();store.projects.push(copy);store.active=store.projects.length-1;ensureTab(copy.id);save();render();resetHistory();}
 function deleteProject(){if(store.projects.length<=1){alert("Keep at least one project.");return;}if(!confirm('Delete "'+proj().title+'"?'))return;var gone=proj().id;store.projects.splice(store.active,1);store.openTabs=(store.openTabs||[]).filter(function(id){return id!==gone;});store.active=0;ensureTab(proj().id);save();render();resetHistory();}
 function scenes(){var out=[],cur=null;proj().els.forEach(function(e){if(e[0]==="scene"){cur={heading:e[1],lines:[]};out.push(cur);}else if(cur){cur.lines.push(e);}});return out;}
-function renderOutline(){var s=scenes().filter(function(x){return x.heading.trim();});document.getElementById("outline").innerHTML=s.length?s.map(function(x,i){return"<div>"+(proj().sceneNumbers===false?"":(i+1)+". ")+esc(x.heading)+"</div>";}).join(""):"Scene headings will appear here.";}
+function renderOutline(){var s=scenes();var shown=s.map(function(x,i){return{x:x,i:i};}).filter(function(o){return o.x.heading.trim();});document.getElementById("outline").innerHTML=shown.length?shown.map(function(o){var note=(proj().cardNotes||{})[o.i];var beat=(proj().sceneBeats||{})[o.i];return"<div>"+(proj().sceneNumbers===false?"":(o.i+1)+". ")+esc(o.x.heading)+(beat?"<br><small>♡ "+esc(beat)+"</small>":"")+(note?"<br><small>📝 "+esc(note)+"</small>":"")+"</div>";}).join(""):"Scene headings will appear here.";}
 function renderCards(){var s=scenes();var board=document.getElementById("board");if(!s.length){board.innerHTML='<p class="muted">Add a scene heading and a card will appear here.</p>';return;}
- board.innerHTML=s.map(function(sc,i){var first=sc.lines.filter(function(l){return l[1].trim();}).slice(0,2).map(function(l){return esc(l[1]);}).join("<br>");return'<div class="indexcard"><h4>'+(i+1)+". "+esc(sc.heading||"Untitled scene")+"</h4><p>"+(first||"")+'</p><label>Card note</label><textarea data-card="'+i+'" placeholder="What happens in this scene?">'+esc(proj().cardNotes[i]||"")+"</textarea></div>";}).join("");
- board.querySelectorAll("textarea").forEach(function(ta){ta.addEventListener("input",function(){proj().cardNotes[ta.dataset.card]=ta.value;save();});});}
+ board.innerHTML=s.map(function(sc,i){var first=sc.lines.filter(function(l){return l[1].trim();}).slice(0,2).map(function(l){return esc(l[1]);}).join("<br>");return'<div class="indexcard"><h4>'+(i+1)+". "+esc(sc.heading||"Untitled scene")+"</h4><p>"+(first||"")+'</p><label>Scene note</label><textarea data-card="'+i+'" placeholder="What happens in this scene?">'+esc(proj().cardNotes[i]||"")+'</textarea><label>Story beat</label><select onchange="setSceneBeat('+i+',this.value)">'+beatOptions(i)+"</select></div>";}).join("");
+ board.querySelectorAll("textarea").forEach(function(ta){ta.addEventListener("input",function(){proj().cardNotes[ta.dataset.card]=ta.value;save();renderOutline();});});}
 function renderCharacters(){var map={};var els=proj().els;els.forEach(function(e,i){if(e[0]==="character"&&e[1].trim()){var name=e[1].trim().toUpperCase();map[name]=map[name]||{cues:0,lines:0,words:0};map[name].cues++;for(var j=i+1;j<els.length&&["dialogue","paren"].indexOf(els[j][0])>=0;j++){if(els[j][0]==="dialogue"){map[name].lines++;map[name].words+=els[j][1].trim().split(/\s+/).filter(Boolean).length;}}}});
  var names=Object.keys(map).sort(function(a,b){return map[b].lines-map[a].lines;});
- document.getElementById("charPanel").innerHTML=names.length?"<table><tr><th>Character</th><th>Cues</th><th>Dialogue lines</th><th>Dialogue words</th></tr>"+names.map(function(n){return"<tr><td>"+esc(n)+"</td><td>"+map[n].cues+"</td><td>"+map[n].lines+"</td><td>"+map[n].words+"</td></tr>";}).join("")+"</table>":'<p class="muted">No characters yet. Add a Character element and they will appear here.</p>';}
+ document.getElementById("charPanel").innerHTML=names.length?"<table><tr><th>Character</th><th>Cues</th><th>Dialogue lines</th><th>Dialogue words</th><th>Character note</th></tr>"+names.map(function(n){return"<tr><td><b>"+esc(n)+"</b></td><td>"+map[n].cues+"</td><td>"+map[n].lines+"</td><td>"+map[n].words+'</td><td><textarea rows="2" placeholder="Want, wound, voice, arc…" onchange="setCharacterNote(\''+esc(n).replace(/'/g,"\\'")+'\',this.value)">'+esc((proj().characterNotes||{})[n]||"")+"</textarea></td></tr>";}).join("")+"</table>":'<p class="muted">No characters yet. Add a Character element and they will appear here.</p>';}
+function setCharacterNote(name,v){proj().characterNotes=proj().characterNotes||{};proj().characterNotes[name]=v;save();}
 function renderNotes(){document.getElementById("notesList").innerHTML=proj().notes.length?proj().notes.map(function(n,i){return'<div class="note"><div>'+esc(n.text)+'</div><small class="muted">'+esc(n.at||"")+'</small> <button class="chip" onclick="deleteNote('+i+')">Delete</button></div>';}).join(""):'<p class="muted">No notes yet.</p>';}
 function addNote(){var t=document.getElementById("noteText").value.trim();if(!t)return;proj().notes.unshift({text:t,at:new Date().toLocaleString()});document.getElementById("noteText").value="";save();renderNotes();}
 function deleteNote(i){proj().notes.splice(i,1);save();renderNotes();}
@@ -554,7 +606,9 @@ function loadFromHash(){if(location.hash.indexOf("#s=")!==0)return;try{var p=nor
 function importFile(){document.getElementById("file").click();}
 document.getElementById("file").addEventListener("change",function(e){var f=e.target.files[0];if(!f)return;f.text().then(function(text){
  if(/\.json$/i.test(f.name)){try{var data=JSON.parse(text);var p=normalize(data.project||data);p.id=newId();store.projects.push(p);}catch(err){alert("That JSON file could not be read.");return;}}
- else{var els=text.split(/\n\s*\n/).filter(function(x){return x.trim();}).map(function(part){var x=part.trim();return[/^(INT|EXT)[\.\/]/i.test(x)?"scene":"action",x];});store.projects.push(normalize({title:f.name.replace(/\.(txt|fountain)$/i,""),els:els}));}
+ else if(/\.fdx$/i.test(f.name)){var fp=parseFdx(text,f.name);if(!fp){alert("That FDX file could not be read.");return;}store.projects.push(fp);}
+ else if(/\.html?$/i.test(f.name)){store.projects.push(parseHtmlScript(text,f.name));}
+ else{var els=text.split(/\n\s*\n/).filter(function(x){return x.trim();}).map(function(part){var x=part.trim();return[/^(INT|EXT)[\.\/]/i.test(x)?"scene":"action",x];});store.projects.push(normalize({title:f.name.replace(/\.(txt|fountain|fdx|html?)$/i,""),els:els}));}
  store.active=store.projects.length-1;save();render();});});
 ["author","contact","draftDate","printHeaderInput","printFooterInput","watermarkInput","sceneNumbers"].forEach(function(id){document.getElementById(id).addEventListener("input",sync);});
 titleEl.addEventListener("input",sync);
@@ -584,6 +638,182 @@ function renderPrintExtras(){var p=proj();var h=document.getElementById("printHe
 var ICONS=["▦","▤","✎","▧","◉","✉","↺","⌕","▣","🔗","◐","◷","⌁","⧉","⇩","⇪","⎙","✓","∞"];document.getElementById("featureGrid").innerHTML=FEATURES.map(function(f,i){return'<div class="feature"><div class="icon">'+ICONS[i%ICONS.length]+'</div><h3>'+esc(f)+'</h3><p>Included free for everyone — no upgrade needed.</p></div>';}).join("");
 document.getElementById("freeList").innerHTML=FEATURES.map(function(f){return'<li><span class="check">✓</span> '+esc(f)+"</li>";}).join("");
 function startWriting(){["write","features","pricing"].forEach(function(t){document.getElementById("tab-"+t).classList.toggle("hidden",t!=="write");});document.querySelectorAll("nav button[data-tab]").forEach(function(b){b.classList.toggle("active",b.dataset.tab==="write");});document.getElementById("workspace").scrollIntoView({behavior:"smooth"});setTimeout(function(){var f=document.querySelector("#page .el");if(f){f.focus();placeEnd(f);}},500);}
+
+
+/* ---------- Languages, FDX/HTML, reports, beats, statistics (original) ---------- */
+var LANGS={
+ en:{label:"English",dir:"ltr",font:'"Courier Prime",Courier,monospace'},
+ hi:{label:"Hindi (हिन्दी)",dir:"ltr",font:'"Noto Sans Devanagari","Mangal","Kokila",Courier,monospace'},
+ hinglish:{label:"Hinglish (Roman Hindi)",dir:"ltr",font:'"Courier Prime",Courier,monospace'},
+ ta:{label:"Tamil (தமிழ்)",dir:"ltr",font:'"Noto Sans Tamil","Latha",Courier,monospace'},
+ te:{label:"Telugu (తెలుగు)",dir:"ltr",font:'"Noto Sans Telugu","Gautami",Courier,monospace'},
+ kn:{label:"Kannada (ಕನ್ನಡ)",dir:"ltr",font:'"Noto Sans Kannada","Tunga",Courier,monospace'},
+ ml:{label:"Malayalam (മലയാളം)",dir:"ltr",font:'"Noto Sans Malayalam","Kartika",Courier,monospace'},
+ bn:{label:"Bengali (বাংলা)",dir:"ltr",font:'"Noto Sans Bengali","Vrinda",Courier,monospace'},
+ mr:{label:"Marathi (मराठी)",dir:"ltr",font:'"Noto Sans Devanagari","Mangal",Courier,monospace'},
+ pa:{label:"Punjabi (ਪੰਜਾਬੀ)",dir:"ltr",font:'"Noto Sans Gurmukhi","Raavi",Courier,monospace'},
+ gu:{label:"Gujarati (ગુજરાતી)",dir:"ltr",font:'"Noto Sans Gujarati","Shruti",Courier,monospace'},
+ ur:{label:"Urdu (اردو)",dir:"rtl",font:'"Noto Nastaliq Urdu","Urdu Typesetting",serif'}
+};
+function applyLanguage(){var code=(proj()&&proj().language)||"en";if(!LANGS[code])code="en";var L=LANGS[code];
+ var sel=document.getElementById("langSel");
+ if(sel&&!sel.options.length)sel.innerHTML=Object.keys(LANGS).map(function(k){return'<option value="'+k+'">'+esc(LANGS[k].label)+"</option>";}).join("");
+ if(sel)sel.value=code;
+ page.setAttribute("lang",code==="hinglish"?"hi-Latn":code);page.setAttribute("dir",L.dir);
+ page.style.setProperty("--script-font",L.font);
+ var sl=document.getElementById("statusLang");if(sl)sl.textContent=L.label;}
+function setLanguage(code){if(!LANGS[code])code="en";proj().language=code;applyLanguage();save();
+ toast("Script language: "+LANGS[code].label+(LANGS[code].dir==="rtl"?" (right-to-left)":""));}
+var HINGLISH_WORDS={mera:"मेरा",meri:"मेरी",mere:"मेरे",hai:"है",hain:"हैं",nahi:"नहीं",nahin:"नहीं",kya:"क्या",aur:"और",mein:"में",mai:"मैं",main:"मैं",tum:"तुम",aap:"आप",yeh:"यह",ye:"यह",woh:"वह",wo:"वह",ek:"एक",kahani:"कहानी",likhni:"लिखनी",likhna:"लिखना",mujhe:"मुझे",kyun:"क्यों",kyunki:"क्योंकि",lekin:"लेकिन",phir:"फिर",abhi:"अभी",kal:"कल",aaj:"आज",raat:"रात",din:"दिन",ghar:"घर",naam:"नाम",pyaar:"प्यार",dil:"दिल",zindagi:"ज़िंदगी",duniya:"दुनिया",sapna:"सपना",sach:"सच",jhooth:"झूठ",accha:"अच्छा",acha:"अच्छा",bura:"बुरा",bahut:"बहुत",thoda:"थोड़ा",kaise:"कैसे",kahan:"कहाँ",kab:"कब",kaun:"कौन",kisne:"किसने",usne:"उसने",isne:"इसने",karna:"करना",kar:"कर",karo:"करो",hoga:"होगा",hogi:"होगी",tha:"था",thi:"थी",the:"थे",raha:"रहा",rahi:"रही",gaya:"गया",gayi:"गयी",aaya:"आया",aayi:"आयी",dekho:"देखो",suno:"सुनो",bolo:"बोलो",jao:"जाओ",aao:"आओ",mat:"मत",bhi:"भी",toh:"तो",to:"तो",hi:"ही",na:"ना",haan:"हाँ",han:"हाँ",shukriya:"शुक्रिया",dhanyavaad:"धन्यवाद",namaste:"नमस्ते",dost:"दोस्त",bhai:"भाई",behen:"बहन",maa:"माँ",pita:"पिता",ladka:"लड़का",ladki:"लड़की",aadmi:"आदमी",aurat:"औरत",sheher:"शहर",gaon:"गाँव",baarish:"बारिश",subah:"सुबह",shaam:"शाम",waqt:"वक़्त",samay:"समय",baat:"बात",kaam:"काम",paisa:"पैसा",khana:"खाना",paani:"पानी",chai:"चाय",ja:"जा",ki:"की",ke:"के",ko:"को",se:"से",par:"पर",ho:"हो",rahe:"रहे",raha2:"रहा",karne:"करने",hone:"होने",wala:"वाला",wali:"वाली",chahiye:"चाहिए",sakta:"सकता",sakti:"सकती",milega:"मिलेगा",jayega:"जाएगा",aayega:"आएगा"};
+function transliterateHindi(input){
+ var cons={kh:"ख",gh:"घ",ng:"ङ",chh:"छ",ch:"च",jh:"झ",th:"थ",dh:"ध",ph:"फ",bh:"भ",sh:"श",k:"क",g:"ग",c:"क",j:"ज",t:"त",d:"द",n:"न",p:"प",b:"ब",m:"म",y:"य",r:"र",l:"ल",v:"व",w:"व",s:"स",h:"ह",f:"फ़",z:"ज़",q:"क़",x:"क्स"};
+ var vow={aa:"आ",ai:"ऐ",au:"औ",ee:"ई",oo:"ऊ",a:"अ",i:"इ",u:"उ",e:"ए",o:"ओ"};
+ var sign={aa:"ा",ai:"ै",au:"ौ",ee:"ी",oo:"ू",a:"",i:"ि",u:"ु",e:"े",o:"ो"};
+ function word(w){
+  var low=w.toLowerCase();if(HINGLISH_WORDS[low])return HINGLISH_WORDS[low];
+  var out="",i=0;
+  while(i<low.length){
+   var three=low.slice(i,i+3),two=low.slice(i,i+2),one=low[i];
+   var c=null,cl=0;
+   if(cons[three]){c=cons[three];cl=3;}else if(cons[two]){c=cons[two];cl=2;}else if(cons[one]){c=cons[one];cl=1;}
+   if(c){i+=cl;var v2=low.slice(i,i+2),v1=low[i];
+     if(sign[v2]!==undefined&&v2.length===2&&(v2==="aa"||v2==="ai"||v2==="au"||v2==="ee"||v2==="oo")){out+=c+sign[v2];i+=2;}
+     else if(sign[v1]!==undefined){out+=c+sign[v1];i+=1;}
+     else{out+=c+(i<low.length?"्":"");}
+     continue;}
+   if(vow[two]&&(two==="aa"||two==="ai"||two==="au"||two==="ee"||two==="oo")){out+=vow[two];i+=2;continue;}
+   if(vow[one]){out+=vow[one];i+=1;continue;}
+   out+=w[i];i+=1;
+  }
+  return out;
+ }
+ return String(input||"").split(/(\s+)/).map(function(part){
+   if(/^\s+$/.test(part)||!part)return part;
+   var m=part.match(/^([^A-Za-z]*)([A-Za-z]+)([^A-Za-z]*)$/);
+   if(!m)return part;
+   return m[1]+word(m[2])+m[3];
+ }).join("");
+}
+function updateTranslit(){var box=document.getElementById("translitInput");var prev=document.getElementById("translitPreview");
+ if(!box||!prev)return;var out=transliterateHindi(box.value);prev.textContent=out||"देवनागरी preview will appear here";return out;}
+function insertTranslit(){var out=updateTranslit();if(!out||!out.trim()){toast("Type Roman Hindi first.");return;}
+ showView("editor");var el=currentEl();
+ if(el){el.focus();document.execCommand("insertText",false,(el.textContent&&!/\s$/.test(el.textContent)?" ":"")+out);sync();}
+ else insertElement("dialogue",out);
+ toast("Hindi inserted into the script.");}
+function copyTranslit(){var out=updateTranslit();if(!out)return;
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(out).then(function(){toast("Hindi copied.");},function(){prompt("Copy Hindi:",out);});
+ else prompt("Copy Hindi:",out);}
+
+function xmlEsc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+var FDX_TYPE={scene:"Scene Heading",action:"Action",character:"Character",dialogue:"Dialogue",paren:"Parenthetical",transition:"Transition",center:"Action"};
+function exportFdx(){syncSilent();var p=proj();
+ var paras=p.els.filter(function(e){return e[1].trim();}).map(function(e){
+   return'    <Paragraph Type="'+FDX_TYPE[e[0]]+'"><Text>'+xmlEsc(e[1].trim())+"</Text></Paragraph>";}).join("\n");
+ var xml='<?xml version="1.0" encoding="UTF-8" standalone="no" ?>\n<FinalDraft DocumentType="Script" Template="No" Version="1">\n  <Content>\n'+paras+'\n  </Content>\n  <TitlePage>\n    <Content>\n      <Paragraph Alignment="Center"><Text>'+xmlEsc(p.title)+'</Text></Paragraph>\n'+(p.author?'      <Paragraph Alignment="Center"><Text>Written by '+xmlEsc(p.author)+"</Text></Paragraph>\n":"")+'    </Content>\n  </TitlePage>\n</FinalDraft>\n';
+ download((p.title||"screenplay")+".fdx",xml,"application/xml");toast("Final Draft FDX exported.");}
+function parseFdx(text,filename){try{
+ var doc=new DOMParser().parseFromString(text,"text/xml");
+ if(doc.querySelector("parsererror"))return null;
+ var rev={"Scene Heading":"scene","Action":"action","Character":"character","Dialogue":"dialogue","Parenthetical":"paren","Transition":"transition","Shot":"scene","General":"action"};
+ var els=[];doc.querySelectorAll("Content > Paragraph").forEach(function(par){
+   var type=rev[par.getAttribute("Type")]||"action";
+   var txt=[].map.call(par.querySelectorAll("Text"),function(t){return t.textContent;}).join("");
+   if(txt.trim())els.push([type,txt.trim()]);});
+ if(!els.length)return null;
+ return normalize({title:(filename||"Imported script").replace(/\.fdx$/i,""),els:els});
+ }catch(e){return null;}}
+function parseHtmlScript(text,filename){
+ var doc=new DOMParser().parseFromString(text,"text/html");
+ var els=[];var nodes=doc.querySelectorAll(".scene,.action,.character,.dialogue,.paren,.transition,.center");
+ if(nodes.length){nodes.forEach(function(n){var t=TYPES.map(function(x){return x[0];}).filter(function(x){return n.classList.contains(x);})[0]||"action";
+   var txt=n.textContent.trim();if(txt)els.push([t,txt]);});}
+ else{doc.querySelectorAll("p,div").forEach(function(n){var txt=n.textContent.trim();if(!txt)return;
+   var t=/^(INT|EXT)[\.\/]/i.test(txt)?"scene":(/^[A-Z][A-Z .'-]{1,30}$/.test(txt)?"character":"action");
+   els.push([t,txt]);});}
+ var h1=doc.querySelector("h1");
+ return normalize({title:(h1&&h1.textContent.trim())||(filename||"Imported script").replace(/\.html?$/i,""),els:els.length?els:[["action","Imported HTML (no screenplay elements found)."]]});
+}
+
+function characterReportData(){var meta=sceneMeta();var map={};
+ scenes().forEach(function(sc,si){var seen={};
+  sc.lines.forEach(function(e,i){if(e[0]==="character"&&e[1].trim()){var n=e[1].trim().toUpperCase();
+   map[n]=map[n]||{name:n,scenes:{},lines:0,words:0,first:si+1,last:si+1};
+   map[n].scenes[si]=1;map[n].last=si+1;if(si+1<map[n].first)map[n].first=si+1;
+   for(var j=i+1;j<sc.lines.length&&["dialogue","paren"].indexOf(sc.lines[j][0])>=0;j++)
+     if(sc.lines[j][0]==="dialogue"){map[n].lines++;map[n].words+=sc.lines[j][1].trim().split(/\s+/).filter(Boolean).length;}
+  }});});
+ return Object.keys(map).map(function(k){var r=map[k];r.sceneCount=Object.keys(r.scenes).length;return r;})
+  .sort(function(a,b){return b.lines-a.lines;});}
+function locationReportData(){var map={};
+ sceneMeta().forEach(function(x){var loc=x.location||"—";
+  map[loc]=map[loc]||{location:loc,scenes:0,intext:{},daynight:{},characters:{}};
+  map[loc].scenes++;map[loc].intext[x.intext]=1;map[loc].daynight[x.daynight]=1;
+  x.characters.forEach(function(c){map[loc].characters[c]=1;});});
+ return Object.keys(map).map(function(k){var r=map[k];
+  r.intextList=Object.keys(r.intext);r.daynightList=Object.keys(r.daynight);r.characterList=Object.keys(r.characters).sort();return r;})
+  .sort(function(a,b){return b.scenes-a.scenes;});}
+function renderReports(){var cb=document.getElementById("charReportBody");if(!cb)return;
+ var chars=characterReportData(),locs=locationReportData();
+ cb.innerHTML=chars.length?chars.map(function(r){return"<tr><td><b>"+esc(r.name)+"</b></td><td>"+r.sceneCount+"</td><td>"+r.lines+"</td><td>"+r.words+"</td><td>"+r.first+"</td><td>"+r.last+"</td></tr>";}).join(""):'<tr><td colspan="6" class="muted">No characters yet.</td></tr>';
+ document.getElementById("locReportBody").innerHTML=locs.length?locs.map(function(r){return"<tr><td><b>"+esc(r.location)+"</b></td><td>"+r.scenes+"</td><td>"+esc(r.intextList.join(", "))+"</td><td>"+esc(r.daynightList.join(", "))+"</td><td>"+esc(r.characterList.join(", ")||"—")+"</td></tr>";}).join(""):'<tr><td colspan="5" class="muted">No locations yet.</td></tr>';}
+function exportReport(kind,fmt){var rows,title;
+ if(kind==="character"){title="Character report";rows=[["Character","Scenes","Dialogue lines","Dialogue words","First scene","Last scene"]]
+  .concat(characterReportData().map(function(r){return[r.name,r.sceneCount,r.lines,r.words,r.first,r.last];}));}
+ else{title="Location report";rows=[["Location","Scenes","INT/EXT","Day/Night","Characters"]]
+  .concat(locationReportData().map(function(r){return[r.location,r.scenes,r.intextList.join("; "),r.daynightList.join("; "),r.characterList.join("; ")];}));}
+ var base=(proj().title||"script")+"-"+kind+"-report";
+ if(fmt==="csv")downloadCsv(base+".csv",rows);
+ else download(base+".html","<!doctype html><html><head><meta charset=utf-8><title>"+esc(title)+" — "+esc(proj().title)+"</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:40px auto;padding:0 20px}table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #ddd;padding:9px;text-align:left}</style></head><body><h1>"+esc(title)+"</h1><p>"+esc(proj().title)+"</p><table>"+rows.map(function(r,i){return"<tr>"+r.map(function(c){return(i?"<td>":"<th>")+esc(c)+(i?"</td>":"</th>");}).join("")+"</tr>";}).join("")+"</table></body></html>","text/html");}
+
+var BEAT_TEMPLATES={
+ three:{label:"Three-Act structure",beats:["Setup","Inciting incident","First turning point","Midpoint shift","Crisis","Climax","Resolution"]},
+ eight:{label:"Eight-beat structure",beats:["Hook","Setup","Push into story","First pinch","Midpoint","Second pinch","Climax","Ending"]},
+ journey:{label:"Hero's Journey (generic)",beats:["Ordinary world","Call to adventure","Refusal / hesitation","Mentor / help","Crossing the threshold","Trials and allies","Ordeal","Reward","Road back","Return changed"]}
+};
+function beatList(){var t=BEAT_TEMPLATES[proj().beatTemplate]||BEAT_TEMPLATES.three;return t.beats;}
+function beatOptions(sceneIdx){var cur=(proj().sceneBeats||{})[sceneIdx]||"";
+ return'<option value="">— no beat —</option>'+beatList().map(function(b){
+  return'<option value="'+esc(b)+'"'+(b===cur?" selected":"")+">"+esc(b)+"</option>";}).join("");}
+function setBeatTemplate(v){if(!BEAT_TEMPLATES[v])v="three";proj().beatTemplate=v;save();renderBeats();renderCards();}
+function setSceneBeat(i,v){proj().sceneBeats=proj().sceneBeats||{};if(v)proj().sceneBeats[i]=v;else delete proj().sceneBeats[i];
+ save();renderOutline();if(currentView==="beats")renderBeats();}
+function renderBeats(){var sel=document.getElementById("beatTemplateSel");if(!sel)return;
+ if(!sel.options.length)sel.innerHTML=Object.keys(BEAT_TEMPLATES).map(function(k){return'<option value="'+k+'">'+esc(BEAT_TEMPLATES[k].label)+"</option>";}).join("");
+ sel.value=BEAT_TEMPLATES[proj().beatTemplate]?proj().beatTemplate:"three";
+ var meta=sceneMeta();
+ document.getElementById("beatAssign").innerHTML=meta.length?meta.map(function(x){
+  return'<div class="schedrow"><b>'+(x.index+1)+'</b><div class="grow"><b>'+esc(x.heading)+'</b>'+((proj().cardNotes||{})[x.index]?'<br><small class="muted">📝 '+esc(proj().cardNotes[x.index])+"</small>":"")+'</div><select style="width:230px" onchange="setSceneBeat('+x.index+',this.value)">'+beatOptions(x.index)+"</select></div>";}).join("")
+  :'<p class="muted">Add scene headings to assign beats.</p>';
+ document.getElementById("beatSheet").innerHTML=beatList().map(function(b){
+  var linked=meta.filter(function(x){return (proj().sceneBeats||{})[x.index]===b;});
+  return'<div class="beat-row"><b>♡ '+esc(b)+'</b><div>'+(linked.length?linked.map(function(x){return"Scene "+(x.index+1)+" — "+esc(x.heading);}).join("<br>"):'<span class="muted">No scene assigned yet</span>')+"</div></div>";}).join("");}
+
+function wordCount(t){return String(t||"").trim().split(/\s+/).filter(Boolean).length;}
+function barRow(label,value,max,suffix){var pct=max?Math.round(value/max*100):0;
+ return'<div class="bar-row"><div>'+esc(label)+'</div><div class="bar-track"><div class="bar-fill" style="width:'+pct+'%"></div></div><div>'+value+(suffix||"")+" ("+pct+"%)</div></div>";}
+function renderStatistics(){var box=document.getElementById("statsReport");if(!box)return;
+ var byType={};proj().els.forEach(function(e){byType[e[0]]=(byType[e[0]]||0)+wordCount(e[1]);});
+ var total=Object.keys(byType).reduce(function(a,k){return a+byType[k];},0);
+ var dialogue=byType.dialogue||0,action=byType.action||0;
+ var pages=Math.max(1,Math.ceil(total/200));
+ var meta=sceneMeta();var maxScene=Math.max.apply(null,meta.map(function(x){return x.pages;}).concat([0.1]));
+ var chars=characterReportData();var maxWords=Math.max.apply(null,chars.map(function(r){return r.words;}).concat([1]));
+ var locs=locationReportData();
+ var sceneWords=scenes().map(function(sc){return wordCount(sc.heading)+sc.lines.reduce(function(a,e){return a+wordCount(e[1]);},0);});
+ var thirds=[0,0,0];sceneWords.forEach(function(w,i){var idx=Math.min(2,Math.floor(i/Math.max(1,sceneWords.length)*3));thirds[idx]+=w;});
+ var thirdPages=thirds.map(function(w){return Math.round(w/200*10)/10;});
+ box.innerHTML=
+  '<div class="stat-grid"><div class="stat-box"><b>'+total+'</b>Total words</div><div class="stat-box"><b>≈ '+pages+'</b>Pages / minutes</div><div class="stat-box"><b>'+meta.length+'</b>Scenes</div><div class="stat-box"><b>'+locs.length+'</b>Locations</div><div class="stat-box"><b>'+chars.length+'</b>Speaking characters</div></div>'+
+  "<h4>Dialogue vs action</h4>"+barRow("Dialogue",dialogue,total," words")+barRow("Action",action,total," words")+
+  barRow("Scene headings",byType.scene||0,total," words")+barRow("Other elements",Math.max(0,total-dialogue-action-(byType.scene||0)),total," words")+
+  "<h4>Scene length (pages)</h4>"+(meta.length?meta.map(function(x){return barRow((x.index+1)+". "+x.heading,x.pages,maxScene," pp");}).join(""):'<p class="muted">No scenes yet.</p>')+
+  "<h4>Character speaking share (dialogue words)</h4>"+(chars.length?chars.map(function(r){return barRow(r.name,r.words,maxWords," words");}).join(""):'<p class="muted">No dialogue yet.</p>')+
+  "<h4>Estimated runtime by thirds</h4>"+
+  barRow("First third",thirdPages[0],Math.max.apply(null,thirdPages.concat([0.1]))," min")+
+  barRow("Middle third",thirdPages[1],Math.max.apply(null,thirdPages.concat([0.1]))," min")+
+  barRow("Final third",thirdPages[2],Math.max.apply(null,thirdPages.concat([0.1]))," min")+
+  '<p class="muted">Estimate: about one page ≈ one minute of screen time.</p>';}
 
 /* ---------- Word-style ribbon, tabs, shortcuts, history ---------- */
 var lastEl=null,histStack=[],histIndex=-1,histTimer=null,applyingHist=false;

@@ -21,8 +21,8 @@ Repository: https://github.com/rohitsuraiya/free-screenwriter
 - Share by link: the script is encoded in the URL hash; opening the link loads it as a new project
 - Light and dark editor themes
 - Word count, page count and runtime estimate (about one page per minute)
-- Export to `.txt`, Fountain (`.fountain`), standalone HTML, and JSON backup
-- Import `.txt`, Fountain and JSON files
+- Export to `.txt`, Fountain (`.fountain`), Final Draft (`.fdx`), standalone HTML, and JSON backup
+- Import `.txt`, Fountain, JSON, Final Draft (`.fdx`) and HTML files
 - Print / Save as PDF with a title page
 - Auto-save in the browser (localStorage)
 - Works on phone, tablet and desktop
@@ -44,6 +44,17 @@ Repository: https://github.com/rohitsuraiya/free-screenwriter
 - Rich formatting (bold/italic/underline/strikethrough/alignment) is saved with the project; pasted text is cleaned to plain text and only safe formatting tags are kept
 - Ruler (inch/cm), visual page-break spacing, document title in the app bar, and a status bar with page count, word count, language and a zoom slider (zoom is remembered)
 - Focus mode hides the side panels; projects created in another tab sync in when you are not typing
+
+## Languages, reports, beats & statistics (also free)
+
+- **Indian & international language typing** — language selector for English, Hindi, Hinglish, Tamil, Telugu, Kannada, Malayalam, Bengali, Marathi, Punjabi, Gujarati and Urdu; sets the editor language, right-to-left direction for Urdu, and Indic font fallbacks for your keyboard/IME
+- **Hinglish → Hindi helper** — type Roman Hindi (e.g. "mera naam Rohit hai"), preview the Devanagari, and insert it into the script or copy it
+- **Final Draft FDX import and export** — scene headings, action, character, dialogue, parentheticals and transitions map to FDX paragraph types; **HTML script import** reads screenplay HTML (including this app's own HTML export)
+- **Character report** — scenes, dialogue lines/words, first/last scene per character, with CSV and HTML export
+- **Location report** — scenes per location with INT/EXT, day/night and characters, with CSV and HTML export
+- **Character notes** in the Characters panel and **scene notes** surfaced in the outline and on index cards, saved per project
+- **Story beats** — Three-Act, eight-beat and Hero's Journey (generic) templates; assign beats to scenes/cards and review the beat sheet, saved per project
+- **Statistics report** — dialogue vs action share, scene-length chart, character speaking share, location count and estimated runtime by thirds
 
 ## Pricing
 
@@ -71,4 +82,4 @@ The site will be public at `https://<username>.github.io/free-screenwriter/`.
 
 MIT — see [LICENSE](LICENSE).
 
-> Free Screenwriter is an original project with original code, branding and design. It is not affiliated with WriterDuet, StudioBinder or Microsoft.
+> Free Screenwriter is an original project with original code, branding and design. It is not affiliated with WriterDuet, StudioBinder, Microsoft or Scrite. Language, report, beat and statistics features are original implementations of general screenwriting ideas.
