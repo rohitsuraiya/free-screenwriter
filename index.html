@@ -3,101 +3,181 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free Screenwriter — Write scripts free, forever</title>
-<meta name="description" content="A free, open-source screenwriting app. Every feature is free: templates, index cards, characters, notes, snapshots, share links and export.">
+<title>Free Screenwriter — Screenwriting without the paywall</title>
+<meta name="description" content="A free, open-source screenwriting app. Unlimited projects, no watermarks, no page limits, no credit card — every feature free.">
 <style>
-:root{--bg:#0f1115;--panel:#171b22;--panel2:#1e242e;--text:#eef1f6;--muted:#9aa6b8;--accent:#f5c518;--accent2:#4cc38a;--border:#2a323f;--page:#fffdf5;--ink:#191919;--input:#10141b}
-body.light{--bg:#f4f1e8;--panel:#ffffff;--panel2:#f0ead9;--text:#1c1c1c;--muted:#5c6470;--border:#ddd3ba;--page:#ffffff;--ink:#191919;--input:#fff}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
-header{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 22px;background:var(--panel);border-bottom:1px solid var(--border)}
-.logo{font-weight:800;font-size:20px}.logo span{color:var(--accent)}
-nav{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}nav button,.btn{background:transparent;color:var(--text);border:1px solid transparent;padding:9px 14px;border-radius:999px;cursor:pointer;font-weight:600}
-nav button.active{background:var(--panel2);border-color:var(--border)}
-.btn.primary{background:var(--accent);color:#111}.btn.ghost{border-color:var(--border)}
-main{max-width:1240px;margin:0 auto;padding:28px 20px 70px}
-.hero{text-align:center;padding:40px 10px 26px}.hero h1{font-size:clamp(34px,6vw,60px);line-height:1.05;margin:0 0 14px}.hero p{color:var(--muted);font-size:19px;max-width:760px;margin:0 auto 22px}
-.badge{display:inline-block;background:rgba(76,195,138,.15);color:var(--accent2);border:1px solid rgba(76,195,138,.4);padding:6px 12px;border-radius:999px;font-weight:700;margin-bottom:16px}
-.grid{display:grid;grid-template-columns:290px 1fr;gap:18px;align-items:start}@media(max-width:900px){.grid{grid-template-columns:1fr}}
-.card{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:18px;margin-bottom:18px}
-.card h3{margin-top:0}.muted{color:var(--muted)}
-.project{display:block;width:100%;text-align:left;background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:11px 12px;margin:8px 0;cursor:pointer}
-.project.active{border-color:var(--accent)}
-.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.toolbar button,.chip{background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:8px 11px;cursor:pointer;font-weight:600}
-.toolbar button.on{border-color:var(--accent);color:var(--accent)}
+:root{--ink:#17202b;--muted:#5b6b7d;--line:#e2e8f0;--brand:#6d28d9;--brand2:#0ea5a4;--accent:#f59e0b;--green:#16a34a;
+--bg:#eef1f5;--panel:#ffffff;--panel2:#f4f6fa;--text:#17202b;--muted2:#5b6b7d;--border:#dbe3ec;--page:#ffffff;--pageink:#191919;--input:#ffffff}
+body:not(.light){--bg:#14181f;--panel:#1c222c;--panel2:#252d39;--text:#eef2f7;--muted2:#9fb0c3;--border:#313c4c;--page:#fffdf4;--pageink:#191919;--input:#141a22}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#fbfcfe}
+button{font:inherit}
+/* ---------- Top nav ---------- */
+header{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:18px;padding:12px 26px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;letter-spacing:-.02em;color:var(--ink)}
+.logo .mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;display:grid;place-items:center;font-size:18px;box-shadow:0 6px 16px rgba(109,40,217,.35)}
+.logo span{color:var(--brand)}
+nav{display:flex;align-items:center;gap:6px;margin-left:auto;flex-wrap:wrap}
+nav button{background:transparent;border:1px solid transparent;color:#334155;padding:9px 14px;border-radius:999px;cursor:pointer;font-weight:650}
+nav button:hover{background:#f1f5f9}nav button.active{background:#ede9fe;color:var(--brand);border-color:#ddd6fe}
+.btn{border:1px solid transparent;padding:11px 20px;border-radius:999px;cursor:pointer;font-weight:750;text-decoration:none;display:inline-block}
+.btn.primary{background:linear-gradient(135deg,var(--brand),#7c3aed);color:#fff;box-shadow:0 10px 24px rgba(109,40,217,.32)}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn.ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn.teal{background:var(--brand2);color:#fff}
+nav .btn{margin-left:8px;padding:10px 18px}
+/* ---------- Landing ---------- */
+.hero{position:relative;text-align:center;padding:72px 22px 40px;background:radial-gradient(900px 420px at 50% -120px,#ede9fe 0,transparent 60%),radial-gradient(700px 360px at 85% 0,#ccfbf1 0,transparent 55%),linear-gradient(#fbfcfe,#f4f7fb);overflow:hidden}
+.badge{display:inline-block;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;padding:7px 14px;border-radius:999px;font-weight:750;font-size:14px;margin-bottom:20px}
+.hero h1{font-size:clamp(38px,6.4vw,68px);line-height:1.04;letter-spacing:-.03em;margin:0 auto 18px;max-width:900px}
+.hero h1 .grad{background:linear-gradient(90deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{color:var(--muted);font-size:clamp(17px,2.4vw,21px);line-height:1.55;max-width:760px;margin:0 auto 28px}
+.hero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.hero .fineprint{margin-top:16px;color:var(--muted);font-size:14px}
+.strip{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:8px 20px 34px;background:#f4f7fb}
+.strip span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:650;color:#334155;font-size:14px;box-shadow:0 2px 8px rgba(15,23,42,.05)}
+.strip b{color:var(--green)}
+/* ---------- Workspace ---------- */
+.workspace-wrap{background:var(--bg);padding:34px 20px 64px;border-top:1px solid var(--line)}
+.workspace-head{max-width:1400px;margin:0 auto 18px;display:flex;align-items:end;gap:16px;flex-wrap:wrap;color:var(--text)}
+.workspace-head h2{margin:0;font-size:30px;letter-spacing:-.02em}
+.workspace-head p{margin:6px 0 0;color:var(--muted2)}
+.workspace-head .spacer{flex:1}
+.app{max-width:1400px;margin:0 auto;background:var(--panel);border:1px solid var(--border);border-radius:22px;box-shadow:0 30px 70px rgba(15,23,42,.18);overflow:hidden;color:var(--text)}
+.appbar{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--border);background:var(--panel2);flex-wrap:wrap}
+.dots{display:flex;gap:6px}.dots i{width:11px;height:11px;border-radius:50%;display:block}
+.dots i:nth-child(1){background:#f87171}.dots i:nth-child(2){background:#fbbf24}.dots i:nth-child(3){background:#34d399}
+.appbar .doc{font-weight:800}.appbar .saved{color:var(--muted2);font-size:13px}
+.appbar .spacer{flex:1}
+.grid{display:grid;grid-template-columns:264px minmax(0,1fr) 272px;align-items:stretch}
+.side{border-right:1px solid var(--border);padding:18px;background:var(--panel)}
+.right{border-left:1px solid var(--border);padding:18px;background:var(--panel)}
+.center{padding:18px;background:var(--bg);min-width:0}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:16px;box-shadow:0 4px 14px rgba(15,23,42,.05)}
+.side .card,.right .card{box-shadow:none;background:var(--panel2)}
+.card h3{margin:0 0 12px;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted2)}
+.muted{color:var(--muted2)}
+.project{display:block;width:100%;text-align:left;background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:11px 12px;margin:8px 0;cursor:pointer;font-weight:650}
+.project:hover{border-color:var(--brand)}.project.active{border-color:var(--brand);background:#f5f3ff;color:#3b0764}
+body:not(.light) .project.active{background:#2e1065;color:#ede9fe}
+.toolbar{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.toolbar button,.chip{background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:7px 12px;cursor:pointer;font-weight:650;font-size:13.5px}
+.toolbar button:hover,.chip:hover{border-color:var(--brand);color:var(--brand)}
+.toolbar button.on{background:var(--brand);border-color:var(--brand);color:#fff}
 input,select,textarea{background:var(--input);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:9px 11px;font:inherit;width:100%;margin:4px 0 10px}
-label{font-size:13px;color:var(--muted);font-weight:700}
-#title{width:100%;background:transparent;border:0;color:var(--text);font-size:26px;font-weight:800;padding:4px 0 12px;outline:none}
-.page{background:var(--page);color:var(--ink);border-radius:8px;padding:54px 64px;min-height:640px;font-family:"Courier Prime",Courier,monospace;font-size:16px;line-height:1.45;box-shadow:0 18px 50px rgba(0,0,0,.25)}
-@media(max-width:640px){.page{padding:30px 22px}}
-.el{outline:none;white-space:pre-wrap;min-height:1.45em;margin:0 0 14px}
-.el:empty:before{content:attr(data-ph);color:#aaa}
+label{font-size:12.5px;color:var(--muted2);font-weight:750;text-transform:uppercase;letter-spacing:.05em}
+#title{width:100%;background:transparent;border:0;color:var(--text);font-size:25px;font-weight:850;letter-spacing:-.02em;padding:2px 0 10px;outline:none;margin:0}
+.page{background:var(--page);color:var(--pageink);border-radius:6px;padding:56px 66px;min-height:660px;max-width:820px;margin:0 auto;font-family:"Courier Prime",Courier,monospace;font-size:16px;line-height:1.45;box-shadow:0 16px 44px rgba(15,23,42,.22)}
+.el{outline:none;white-space:pre-wrap;min-height:1.45em;margin:0 0 14px;border-radius:4px}
+.el:focus{background:rgba(109,40,217,.05)}
+.el:empty:before{content:attr(data-ph);color:#b6b6b6}
 .scene{font-weight:700;text-transform:uppercase}.character{text-align:center;text-transform:uppercase;margin-bottom:2px;width:60%;margin-left:20%}
 .dialogue{width:72%;margin-left:14%;margin-bottom:14px}.paren{text-align:center;width:50%;margin-left:25%;margin-bottom:2px}
 .transition{text-align:right;text-transform:uppercase}.center{text-align:center}
-.stats{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:14px;margin-top:12px}
-.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:22px}
-.price-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;max-width:860px;margin:26px auto}
-.price{text-align:center;padding:30px 24px}.price .amount{font-size:58px;font-weight:900}.price ul{text-align:left;line-height:2;padding-left:22px}
-.check{color:var(--accent2);font-weight:800}.hidden{display:none}
-.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
-.indexcard{background:#fff8d6;color:#222;border-radius:6px;padding:16px;min-height:190px;box-shadow:0 8px 22px rgba(0,0,0,.2);border-top:14px solid var(--accent)}
+.statusbar{max-width:820px;margin:14px auto 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.stats{display:flex;gap:8px;flex-wrap:wrap;color:var(--muted2);font-size:13.5px}
+.stats span{background:var(--panel);border:1px solid var(--border);border-radius:999px;padding:6px 11px;font-weight:650}
+#outline div{padding:7px 9px;border-radius:8px;font-family:Courier,monospace;font-size:13px;color:var(--text)}
+#outline div:nth-child(odd){background:var(--panel)}
+.toolbtn{display:flex;justify-content:space-between;width:100%;text-align:left;background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:11px 12px;margin:7px 0;cursor:pointer;font-weight:650}
+.toolbtn:hover{border-color:var(--brand2);color:var(--brand2)}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:14px}
+.indexcard{background:#fff8d6;color:#222;border-radius:8px;padding:16px;min-height:190px;box-shadow:0 10px 24px rgba(15,23,42,.16);border-top:14px solid var(--accent)}
 .indexcard h4{margin:0 0 8px;font-family:Courier,monospace;font-size:14px}.indexcard p{color:#444;font-size:14px}
 .indexcard textarea{background:#fffdf0;color:#222;border-color:#e3d9a8;min-height:64px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.row .btn{flex:0 0 auto}
-table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--border)}
-.note,.snap{background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:12px;margin:10px 0}
+table{width:100%;border-collapse:collapse;color:var(--text)}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--border)}
+.note,.snap{background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:12px;margin:10px 0;color:var(--text)}
 #titlePage{display:none}
-footer{text-align:center;color:var(--muted);padding:30px;border-top:1px solid var(--border)}
-@media print{header,.toolbar,.side,.stats,.hero,.noprint,footer{display:none!important}body{background:#fff}main{padding:0}.grid{display:block}.card{border:0;padding:0}#title{display:none}
+.hidden{display:none!important}
+/* ---------- Sections ---------- */
+.section{max-width:1180px;margin:0 auto;padding:70px 22px}
+.section .kicker{text-align:center;color:var(--brand);font-weight:850;text-transform:uppercase;letter-spacing:.12em;font-size:13px}
+.section h2{text-align:center;font-size:clamp(30px,4.6vw,46px);letter-spacing:-.025em;margin:10px 0 12px}
+.section .lead{text-align:center;color:var(--muted);font-size:18px;max-width:720px;margin:0 auto 38px;line-height:1.55}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:18px}
+.feature{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 24px rgba(15,23,42,.06)}
+.feature:hover{transform:translateY(-2px);transition:.18s}
+.feature .icon{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:21px;background:#ede9fe;margin-bottom:14px}
+.feature h3{margin:0 0 8px;font-size:17px}.feature p{margin:0;color:var(--muted);line-height:1.55}
+.price-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px;max-width:900px;margin:0 auto}
+.price{background:#fff;border:1px solid var(--line);border-radius:22px;padding:32px 28px;text-align:center;box-shadow:0 12px 34px rgba(15,23,42,.08);position:relative}
+.price.featured{border:2px solid var(--brand);box-shadow:0 22px 50px rgba(109,40,217,.20)}
+.price .tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--brand);color:#fff;padding:5px 14px;border-radius:999px;font-weight:800;font-size:13px;white-space:nowrap}
+.price h3{margin:4px 0;font-size:20px}.price .amount{font-size:62px;font-weight:900;letter-spacing:-.03em}
+.price .per{color:var(--muted);margin-bottom:18px}
+.price ul{text-align:left;line-height:1.5;padding:0;list-style:none;margin:0 0 24px}
+.price li{padding:7px 0;border-bottom:1px dashed var(--line);color:#334155}
+.check{color:var(--green);font-weight:900;margin-right:8px}
+.compare{max-width:900px;margin:34px auto 0;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.compare table{color:var(--ink)}.compare th{background:#f8fafc}
+footer{background:#0f172a;color:#cbd5e1;text-align:center;padding:42px 22px}
+footer .logo{justify-content:center;color:#fff;margin-bottom:10px}
+@media(max-width:1080px){.grid{grid-template-columns:240px minmax(0,1fr)}.right{grid-column:1/-1;border-left:0;border-top:1px solid var(--border);display:grid;grid-template-columns:1fr 1fr;gap:16px}.right .card{margin:0}}
+@media(max-width:760px){header{padding:10px 14px}.logo{font-size:17px}nav .btn{display:none}
+.grid{grid-template-columns:1fr}.side{border-right:0;border-bottom:1px solid var(--border)}.right{grid-template-columns:1fr}
+.page{padding:34px 24px;min-height:520px}.hero{padding-top:48px}.center{padding:14px}}
+
+.modulebar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.modulebar button{flex:1;min-width:110px;padding:12px;border-radius:14px;border:1px solid var(--border);background:var(--panel);color:var(--text);font-weight:800;cursor:pointer}.modulebar button.on{background:var(--accent);color:#111;border-color:var(--accent)}
+table.prod{width:100%;border-collapse:collapse;font-size:14px}table.prod th,table.prod td{border-bottom:1px solid var(--border);padding:9px 8px;text-align:left;vertical-align:top}table.prod input,table.prod select,table.prod textarea{width:100%;min-width:90px}
+.shotgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}.shot{border:1px solid var(--border);border-radius:16px;padding:14px;background:var(--panel)}.shot .frame{aspect-ratio:16/9;border-radius:10px;background:linear-gradient(135deg,#2b3442,#141a23);display:flex;align-items:center;justify-content:center;color:#cbd5e1;font-weight:800;margin-bottom:10px;text-align:center;padding:10px}
+.schedrow{display:flex;gap:10px;align-items:center;border:1px solid var(--border);border-radius:14px;padding:12px;margin:10px 0;background:var(--panel)}.schedrow .grow{flex:1}.schedrow input{width:110px}
+#printHeader,#printFooter,#watermark{display:none}
+@media print{#printHeader{display:block;position:fixed;top:0;left:0;right:0;text-align:center;font-family:Courier,monospace;color:#333}#printFooter{display:block;position:fixed;bottom:0;left:0;right:0;text-align:center;font-family:Courier,monospace;color:#333}#watermark{display:block;position:fixed;top:42%;left:0;right:0;text-align:center;font-size:54px;font-weight:900;color:rgba(0,0,0,.08);transform:rotate(-24deg);pointer-events:none}.modulebar{display:none!important}
+@media print{header,.hero,.strip,.workspace-head,.appbar,.side,.right,.toolbar,.statusbar,.noprint,footer,#tab-features,#tab-pricing{display:none!important}
+body{background:#fff}.workspace-wrap{padding:0;background:#fff}.app{border:0;box-shadow:none;border-radius:0}.grid{display:block}.center{padding:0;background:#fff}#title{display:none}
 #titlePage{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:90vh;text-align:center;font-family:Courier,monospace;color:#000;page-break-after:always}
-.page{box-shadow:none;border-radius:0}}
+.page{box-shadow:none;border-radius:0;max-width:none}}
 </style>
 </head>
 <body>
 <header>
-  <div class="logo">Free<span>Screenwriter</span></div>
+  <div class="logo"><span class="mark">✎</span>Free<span>Screenwriter</span></div>
   <nav>
     <button data-tab="write" class="active">Write</button>
     <button data-tab="features">Features</button>
     <button data-tab="pricing">Pricing</button>
     <button id="themeBtn" onclick="toggleTheme()">Light editor</button>
+    <button class="btn primary" onclick="startWriting()">Start Writing Free</button>
   </nav>
 </header>
-<main>
+
 <section id="tab-write">
   <div class="hero">
-    <div class="badge">100% free · All features unlocked · No account needed</div>
-    <h1>Write your screenplay.<br>Pay nothing. Ever.</h1>
-    <p>Templates, index cards, characters, notes, revision snapshots, share links and export — free for everyone, with no locked features.</p>
-    <button class="btn primary" onclick="document.getElementById('workspace').scrollIntoView({behavior:'smooth'})">Start writing</button>
-    <button class="btn ghost" onclick="showTab('pricing')">See pricing</button>
+    <div class="badge">✓ Every feature free · No credit card · No account needed</div>
+    <h1>Screenwriting that feels <span class="grad">effortless</span>, priced at nothing.</h1>
+    <p class="sub">Write the script, outline the story, break scenes down for production, plan shots, build a shooting schedule and generate call sheets — one free workspace from first draft to shoot day. Unlimited projects, no page limits, no credit card.</p>
+    <div class="cta">
+      <button class="btn primary" onclick="startWriting()">Start Writing Free →</button>
+      <button class="btn ghost" onclick="showTab('pricing')">See pricing</button>
+    </div>
+    <div class="fineprint">Works in your browser · Auto-saves as you write · Open source</div>
   </div>
-  <div class="grid" id="workspace">
-    <aside class="side">
-      <div class="card">
-        <h3>Your projects</h3><div id="projects"></div>
-        <label>New project template</label>
-        <select id="templateSel"></select>
-        <button class="btn primary" style="width:100%" onclick="newProject()">+ New project from template</button>
-        <div class="toolbar" style="margin-top:12px">
-          <button onclick="renameProject()">Rename</button>
-          <button onclick="duplicateProject()">Duplicate</button>
-          <button onclick="deleteProject()">Delete</button>
-        </div>
-      </div>
-      <div class="card">
-        <h3>Title page</h3>
-        <label>Author</label><input id="author" placeholder="Written by…">
-        <label>Contact</label><input id="contact" placeholder="Email / phone">
-        <label>Draft date</label><input id="draftDate" type="date">
-        <p class="muted">Included in print and exports.</p>
-      </div>
-      <div class="card"><h3>Outline</h3><div id="outline" class="muted">Scene headings will appear here.</div></div>
-    </aside>
-    <section>
-      <div class="card">
-        <input id="title" aria-label="Screenplay title">
-        <div class="toolbar" id="viewBar">
+  <div class="strip">
+    <span><b>✓</b> Write</span><span><b>✓</b> Outline cards</span><span><b>✓</b> Breakdown</span><span><b>✓</b> Storyboard shots</span><span><b>✓</b> Schedule</span><span><b>✓</b> Call sheets</span><span><b>✓</b> All free</span>
+  </div>
+
+  <div class="workspace-wrap" id="workspace">
+    <div class="workspace-head">
+      <div><h2>Script-to-production workspace</h2><p>Write, break down, visualize, plan and shoot — this is the real app, click into the page and start typing.</p></div>
+      <div class="spacer"></div>
+      <button class="btn teal" onclick="shareLink()">Share by link</button>
+      <button class="btn primary" onclick="window.print()">Print / Save PDF</button>
+    </div>
+
+    <div class="modulebar" id="moduleBar">
+      <button data-module="write" class="on" onclick="showModule('write')">✎ Write</button>
+      <button data-module="breakdown" onclick="showModule('breakdown')">▦ Breakdown</button>
+      <button data-module="visualize" onclick="showModule('visualize')">▧ Visualize</button>
+      <button data-module="plan" onclick="showModule('plan')">▤ Plan</button>
+      <button data-module="shoot" onclick="showModule('shoot')">◉ Shoot</button>
+    </div>
+    <div class="app">
+      <div class="appbar">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <span class="doc">Screenplay editor</span><span class="saved">● Auto-saved in this browser</span>
+        <div class="spacer"></div>
+        <div class="toolbar" style="margin:0" id="viewBar">
           <button data-view="editor" class="on" onclick="showView('editor')">Editor</button>
           <button data-view="cards" onclick="showView('cards')">Index cards</button>
           <button data-view="characters" onclick="showView('characters')">Characters</button>
@@ -105,76 +185,169 @@ footer{text-align:center;color:var(--muted);padding:30px;border-top:1px solid va
           <button data-view="snapshots" onclick="showView('snapshots')">Snapshots</button>
           <button data-view="find" onclick="showView('find')">Find &amp; replace</button>
         </div>
-
-        <div id="view-editor">
-          <div class="toolbar" id="toolbar"></div>
-          <div id="suggest" class="toolbar"></div>
-          <div id="titlePage"></div>
-          <div class="page" id="page"></div>
-          <div class="stats" id="stats"></div>
-        </div>
-
-        <div id="view-cards" class="hidden"><h3>Index-card board</h3><p class="muted">One card per scene, generated from your script. Add a note on any card — it saves with the project.</p><div class="board" id="board"></div></div>
-
-        <div id="view-characters" class="hidden"><h3>Characters</h3><p class="muted">Auto-extracted from character cues, with dialogue counts.</p><div id="charPanel"></div></div>
-
-        <div id="view-notes" class="hidden"><h3>Notes &amp; comments</h3>
-          <textarea id="noteText" rows="3" placeholder="Write a note about this project…"></textarea>
-          <button class="btn primary" onclick="addNote()">Add note</button>
-          <div id="notesList"></div>
-        </div>
-
-        <div id="view-snapshots" class="hidden"><h3>Revision snapshots</h3>
-          <p class="muted">Save a named copy of the current draft. Restore it any time — restoring first saves a safety snapshot of where you are now.</p>
-          <div class="row"><input id="snapName" placeholder="Snapshot name, e.g. Draft 2"><button class="btn primary" onclick="saveSnapshot()">Save snapshot</button></div>
-          <div id="snapList"></div>
-        </div>
-
-        <div id="view-find" class="hidden"><h3>Find &amp; replace</h3>
-          <label>Find</label><input id="findText" placeholder="Text to find">
-          <label>Replace with</label><input id="replaceText" placeholder="Replacement">
-          <div class="toolbar"><button onclick="countFind()">Count matches</button><button onclick="replaceAll()">Replace all</button></div>
-          <p id="findResult" class="muted"></p>
-        </div>
-
-        <div class="toolbar noprint" style="margin-top:16px">
-          <button onclick="shareLink()">Share by link</button>
-          <button onclick="exportText()">Export .txt</button>
-          <button onclick="exportFountain()">Export .fountain</button>
-          <button onclick="exportHtml()">Export .html</button>
-          <button onclick="exportJson()">JSON backup</button>
-          <button onclick="window.print()">Print / Save PDF</button>
-          <button onclick="importFile()">Import .txt / .fountain / .json</button>
-          <input type="file" id="file" accept=".txt,.fountain,.json" class="hidden">
-        </div>
-        <p class="muted noprint">Tip: <b>Enter</b> = next element, <b>Tab</b> = change element type. Character and scene suggestions appear above the page as you type. Everything auto-saves in this browser.</p>
       </div>
-    </section>
+
+      <div class="grid">
+        <aside class="side">
+          <div class="card">
+            <h3>Projects</h3><div id="projects"></div>
+            <label>New project template</label>
+            <select id="templateSel"></select>
+            <button class="btn primary" style="width:100%" onclick="newProject()">+ New project</button>
+            <div class="toolbar" style="margin:12px 0 0">
+              <button onclick="renameProject()">Rename</button>
+              <button onclick="duplicateProject()">Duplicate</button>
+              <button onclick="deleteProject()">Delete</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Title page</h3>
+            <label>Author</label><input id="author" placeholder="Written by…">
+            <label>Contact</label><input id="contact" placeholder="Email / phone">
+            <label>Draft date</label><input id="draftDate" type="date">
+            <p class="muted" style="font-size:13.5px">Included in print and exports.</p>
+            <label>Print header</label><input id="printHeaderInput" placeholder="e.g. Draft 2 — Confidential">
+            <label>Print footer</label><input id="printFooterInput" placeholder="e.g. © Your Name">
+            <label>Watermark (print)</label><input id="watermarkInput" placeholder="Optional, e.g. DRAFT">
+            <label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="sceneNumbers" checked style="width:auto"> Show scene numbers</label>
+          </div>
+        </aside>
+
+        <section class="center">
+          <input id="title" aria-label="Screenplay title">
+          <div id="view-editor">
+            <div class="toolbar" id="toolbar"></div>
+            <div id="suggest" class="toolbar"></div>
+            <div id="titlePage"></div>
+            <div class="page" id="page"></div>
+            <div class="statusbar"><div class="stats" id="stats"></div></div>
+          </div>
+
+          <div id="view-cards" class="hidden"><h3>Index-card board</h3><p class="muted">One card per scene, generated from your script. Add a note on any card — it saves with the project.</p><div class="board" id="board"></div></div>
+
+          <div id="view-characters" class="hidden"><h3>Characters</h3><p class="muted">Auto-extracted from character cues, with dialogue counts.</p><div id="charPanel"></div></div>
+
+          <div id="view-notes" class="hidden"><h3>Notes &amp; comments</h3>
+            <textarea id="noteText" rows="3" placeholder="Write a note about this project…"></textarea>
+            <button class="btn primary" onclick="addNote()">Add note</button>
+            <div id="notesList"></div>
+          </div>
+
+          <div id="view-snapshots" class="hidden"><h3>Revision snapshots</h3>
+            <p class="muted">Save a named copy of the current draft. Restore it any time — restoring first saves a safety snapshot of where you are now.</p>
+            <div class="row"><input id="snapName" placeholder="Snapshot name, e.g. Draft 2"><button class="btn primary" onclick="saveSnapshot()">Save snapshot</button></div>
+            <div id="snapList"></div>
+          </div>
+
+          <div id="view-find" class="hidden"><h3>Find &amp; replace</h3>
+            <label>Find</label><input id="findText" placeholder="Text to find">
+            <label>Replace with</label><input id="replaceText" placeholder="Replacement">
+            <div class="toolbar"><button onclick="countFind()">Count matches</button><button onclick="replaceAll()">Replace all</button></div>
+            <p id="findResult" class="muted"></p>
+          </div>
+
+          <div id="view-breakdown" class="hidden"><h3>Script breakdown</h3><p class="muted">Auto-generated from your scene headings. Add props / production notes per scene — they save with the project.</p><div style="overflow:auto"><table class="prod"><thead><tr><th>#</th><th>Scene heading</th><th>INT/EXT</th><th>Location</th><th>Day/Night</th><th>Characters</th><th>Pages</th><th>Props / notes</th></tr></thead><tbody id="breakdownBody"></tbody></table></div><div class="toolbar"><button onclick="exportBreakdownCsv()">Export breakdown CSV</button></div></div>
+
+          <div id="view-visualize" class="hidden"><h3>Storyboard &amp; shot list</h3><p class="muted">Plan shots scene by scene. Descriptions, sizes and camera moves save with the project.</p><div id="shotBoard"></div></div>
+
+          <div id="view-plan" class="hidden"><h3>Shooting schedule</h3><p class="muted">Reorder scenes into shoot order, assign shoot days, and see locations grouped for efficient days.</p><div id="locationSummary"></div><div id="scheduleList"></div><div class="toolbar"><button onclick="exportScheduleCsv()">Export schedule CSV</button><button onclick="resetSchedule()">Reset to script order</button></div></div>
+
+          <div id="view-shoot" class="hidden"><h3>Call sheet</h3><p class="muted">Generate a simple call sheet from your schedule and cast list.</p>
+            <label>Shoot date</label><input id="csDate" type="date">
+            <label>General call time</label><input id="csTime" type="time">
+            <label>Location / base</label><input id="csLocation" placeholder="Studio, address, parking…">
+            <label>Notes</label><textarea id="csNotes" rows="3" placeholder="Weather, safety, catering, contacts…"></textarea>
+            <div id="callSheetPreview" style="margin-top:16px"></div>
+            <div class="toolbar"><button onclick="exportCallSheet('txt')">Export call sheet .txt</button><button onclick="exportCallSheet('html')">Export call sheet .html</button><button onclick="window.print()">Print</button></div>
+          </div>
+
+          <div id="printHeader"></div><div id="watermark"></div><div id="printFooter"></div>
+          <div class="toolbar noprint" style="margin-top:18px">
+            <button onclick="shareLink()">Share by link</button>
+            <button onclick="exportText()">Export .txt</button>
+            <button onclick="exportFountain()">Export .fountain</button>
+            <button onclick="exportHtml()">Export .html</button>
+            <button onclick="exportJson()">JSON backup</button>
+            <button onclick="window.print()">Print / Save PDF</button>
+            <button onclick="importFile()">Import .txt / .fountain / .json</button>
+            <input type="file" id="file" accept=".txt,.fountain,.json" class="hidden">
+          </div>
+          <p class="muted noprint" style="font-size:14px">Tip: <b>Enter</b> = next element, <b>Tab</b> = change element type. Character and scene suggestions appear above the page as you type.</p>
+        </section>
+
+        <aside class="right">
+          <div class="card"><h3>Outline · Scenes</h3><div id="outline" class="muted">Scene headings will appear here.</div></div>
+          <div class="card">
+            <h3>Tools</h3>
+            <button class="toolbtn" onclick="showView('cards')">Index cards <span>→</span></button>
+            <button class="toolbtn" onclick="showView('characters')">Characters <span>→</span></button>
+            <button class="toolbtn" onclick="showView('notes')">Notes <span>→</span></button>
+            <button class="toolbtn" onclick="showView('snapshots')">Snapshots <span>→</span></button>
+            <button class="toolbtn" onclick="showView('find')">Find &amp; replace <span>→</span></button>
+            <button class="toolbtn" onclick="showModule('breakdown')">Breakdown <span>→</span></button>
+            <button class="toolbtn" onclick="showModule('visualize')">Storyboard / shots <span>→</span></button>
+            <button class="toolbtn" onclick="showModule('plan')">Shooting schedule <span>→</span></button>
+            <button class="toolbtn" onclick="showModule('shoot')">Call sheet <span>→</span></button>
+            <button class="toolbtn" onclick="exportFountain()">Export Fountain <span>↓</span></button>
+          </div>
+        </aside>
+      </div>
+    </div>
   </div>
 </section>
 
 <section id="tab-features" class="hidden">
-  <div class="hero"><h1>Every feature. Free.</h1><p>No premium tier, no trial, no locked tools.</p></div>
-  <div class="features" id="featureGrid"></div>
+  <div class="section">
+    <div class="kicker">Features</div>
+    <h2>Everything a screenwriter needs.<br>Nothing behind a paywall.</h2>
+    <p class="lead">From first draft to shoot day: drafting, outlining, breakdowns, storyboards, schedules and call sheets — included free for everyone, forever.</p>
+    <div class="features" id="featureGrid"></div>
+    <div style="text-align:center;margin-top:40px"><button class="btn primary" onclick="showTab('write');startWriting()">Start Writing Free →</button></div>
+  </div>
 </section>
 
 <section id="tab-pricing" class="hidden">
-  <div class="hero"><div class="badge">Pricing</div><h1>Free. For everyone.</h1><p>There is only one plan, and it includes everything.</p></div>
-  <div class="price-wrap">
-    <div class="card price"><h3>Free</h3><div class="amount">$0</div><p class="muted">forever · no credit card</p><ul id="freeList"></ul>
-      <button class="btn primary" onclick="showTab('write')">Start writing free</button></div>
-    <div class="card price"><h3>Premium</h3><div class="amount">$0</div><p class="muted">also free — because everything is unlocked</p>
-      <ul><li><span class="check">✓</span> Same as Free</li><li><span class="check">✓</span> Nothing extra to buy</li><li><span class="check">✓</span> No upsells, ever</li></ul>
-      <button class="btn ghost" onclick="showTab('write')">Use all features</button></div>
+  <div class="section">
+    <div class="kicker">Pricing</div>
+    <h2>One honest price: free.</h2>
+    <p class="lead">No trials that expire, no features held back, no credit card. Pick either plan — they are the same, and both cost nothing.</p>
+    <div class="price-wrap">
+      <div class="price featured"><div class="tag">Most popular</div><h3>Free</h3><div class="amount">$0</div><div class="per">forever · no credit card</div>
+        <ul id="freeList"></ul>
+        <button class="btn primary" onclick="showTab('write');startWriting()">Start writing free</button></div>
+      <div class="price"><h3>Premium</h3><div class="amount">$0</div><div class="per">also free — everything is already unlocked</div>
+        <ul>
+          <li><span class="check">✓</span>Same as Free, in full</li>
+          <li><span class="check">✓</span>Nothing extra to buy</li>
+          <li><span class="check">✓</span>No upsells, ever</li>
+          <li><span class="check">✓</span>No watermarks or page limits</li>
+        </ul>
+        <button class="btn ghost" onclick="showTab('write');startWriting()">Use all features</button></div>
+    </div>
+    <div class="compare">
+      <table>
+        <tr><th>Compare</th><th>Free</th><th>Premium</th></tr>
+        <tr><td>Unlimited projects</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+        <tr><td>Breakdown, storyboard, schedule, call sheets</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+        <tr><td>Templates, cards, characters, notes</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+        <tr><td>Revision snapshots &amp; share links</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+        <tr><td>Export PDF, Fountain, HTML, JSON</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+        <tr><td>Price</td><td><b>$0</b></td><td><b>$0</b></td></tr>
+      </table>
+    </div>
   </div>
 </section>
-</main>
-<footer>Free Screenwriter — an original, open-source project. Not affiliated with WriterDuet.</footer>
+
+<footer>
+  <div class="logo"><span class="mark">✎</span>Free<span>Screenwriter</span></div>
+  <div>Write freely. Every feature, for everyone, at no cost.</div>
+  <div style="margin-top:10px;font-size:13.5px;opacity:.75">Free Screenwriter is an original, open-source project. Not affiliated with WriterDuet or StudioBinder.</div>
+</footer>
 <script>
 "use strict";
 var TYPES=[["scene","Scene Heading"],["action","Action"],["character","Character"],["dialogue","Dialogue"],["paren","Parenthetical"],["transition","Transition"],["center","Centered"]];
 var NEXT={scene:"action",action:"action",character:"dialogue",dialogue:"action",paren:"dialogue",transition:"scene",center:"action"};
-var FEATURES=["Unlimited projects","Templates: feature film, short film, TV episode, stage play, audio drama / podcast, comic","Industry screenplay formatting","Index-card outline board with editable card notes","Characters panel with dialogue counts","Notes and comments per project","Revision snapshots — save, restore, delete","Find and replace","Title page: author, contact, draft date","Share by link (script encoded in the URL)","Light and dark editor themes","Page count and runtime estimate","Character and location autocomplete suggestions","Duplicate, rename and delete projects","Export .txt, Fountain, HTML and JSON backup","Import .txt, Fountain and JSON","Print / Save as PDF","Auto-save in your browser","No account, no watermark, no page limit"];
+var FEATURES=["Unlimited projects","Templates: feature film, short film, TV episode, stage play, audio drama / podcast, comic","Industry screenplay formatting","Index-card outline board with editable card notes","Characters panel with dialogue counts","Notes and comments per project","Revision snapshots — save, restore, delete","Find and replace","Title page: author, contact, draft date","Share by link (script encoded in the URL)","Light and dark editor themes","Page count and runtime estimate","Character and location autocomplete suggestions","Duplicate, rename and delete projects","Export .txt, Fountain, HTML and JSON backup","Import .txt, Fountain and JSON","Print / Save as PDF","Auto-save in your browser","Script breakdown table with props/notes + CSV export","Storyboard & shot list per scene","Shooting schedule with shoot days + CSV export","Call sheet generator (print / txt / HTML)","Scene numbering toggle, print header/footer & watermark","No account, no page limit — production suite included free"];
 var TEMPLATES={
  feature:{label:"Feature film",title:"Untitled Feature",els:[["center","FADE IN:"],["scene","INT. LOCATION - DAY"],["action","Introduce your hero in their ordinary world."],["character","HERO"],["dialogue","Today changes everything."],["transition","CUT TO:"],["scene","EXT. LOCATION - NIGHT"],["action","The journey begins."]]},
  short:{label:"Short film",title:"Untitled Short",els:[["scene","INT. ROOM - DAY"],["action","One place, one problem, one choice."],["character","LEAD"],["dialogue","I have five minutes to decide."],["transition","FADE OUT."]]},
@@ -183,22 +356,23 @@ var TEMPLATES={
  audio:{label:"Audio drama / podcast",title:"Untitled Audio Drama",els:[["scene","SFX: RAIN, DISTANT THUNDER"],["action","Sound paints the scene. No camera needed."],["character","NARRATOR"],["dialogue","It started with a sound no one could explain."]]},
  comic:{label:"Comic",title:"Untitled Comic",els:[["scene","PAGE 1, PANEL 1"],["action","Wide panel: the city at dawn."],["character","HERO (CAPTION)"],["dialogue","Every city hides a secret."],["scene","PAGE 1, PANEL 2"],["action","Close on a mysterious door."]]}
 };
-function blankProject(t){var tpl=TEMPLATES[t]||TEMPLATES.feature;return{title:tpl.title,template:t||"feature",author:"",contact:"",draftDate:new Date().toISOString().slice(0,10),els:JSON.parse(JSON.stringify(tpl.els)),notes:[],snapshots:[],cardNotes:{}};}
-function normalize(p){p=p||{};p.title=p.title||"Untitled Screenplay";p.author=p.author||"";p.contact=p.contact||"";p.draftDate=p.draftDate||"";p.template=p.template||"feature";p.els=Array.isArray(p.els)&&p.els.length?p.els:[["scene","INT. "]];p.notes=Array.isArray(p.notes)?p.notes:[];p.snapshots=Array.isArray(p.snapshots)?p.snapshots:[];p.cardNotes=p.cardNotes||{};return p;}
+function blankProject(t){var tpl=TEMPLATES[t]||TEMPLATES.feature;return{title:tpl.title,template:t||"feature",author:"",contact:"",draftDate:new Date().toISOString().slice(0,10),els:JSON.parse(JSON.stringify(tpl.els)),notes:[],snapshots:[],cardNotes:{},breakdownNotes:{},shots:{},scheduleOrder:[],scheduleDays:{},callSheet:{},header:"",footer:"",watermark:"",sceneNumbers:true};}
+function normalize(p){p=p||{};p.title=p.title||"Untitled Screenplay";p.author=p.author||"";p.contact=p.contact||"";p.draftDate=p.draftDate||"";p.template=p.template||"feature";p.els=Array.isArray(p.els)&&p.els.length?p.els:[["scene","INT. "]];p.notes=Array.isArray(p.notes)?p.notes:[];p.snapshots=Array.isArray(p.snapshots)?p.snapshots:[];p.cardNotes=p.cardNotes||{};p.breakdownNotes=p.breakdownNotes||{};p.shots=p.shots||{};p.scheduleOrder=Array.isArray(p.scheduleOrder)?p.scheduleOrder:[];p.scheduleDays=p.scheduleDays||{};p.callSheet=p.callSheet||{};p.header=p.header||"";p.footer=p.footer||"";p.watermark=p.watermark||"";if(p.sceneNumbers===undefined)p.sceneNumbers=true;return p;}
 var store;
 try{store=JSON.parse(localStorage.getItem("free-screenwriter")||"null");}catch(e){store=null;}
-if(!store||!Array.isArray(store.projects)||!store.projects.length){store={active:0,theme:"dark",projects:[normalize({title:"The Necklace",els:[["scene","INT. MODEST PARIS APARTMENT - DAY"],["action","MATILDA LOISEL sits at a plain wooden table, dreaming of a life of luxury she does not have."],["character","HUSBAND"],["dialogue","Look — an invitation to the Minister's grand party!"],["character","MATILDA"],["paren","sadly"],["dialogue","But I have no proper dress to wear."],["transition","CUT TO:"]]})]};}
-store.projects=store.projects.map(normalize);store.active=Math.min(store.active||0,store.projects.length-1);store.theme=store.theme||"dark";
+if(!store||!Array.isArray(store.projects)||!store.projects.length){store={active:0,theme:"light",projects:[normalize({title:"The Necklace",els:[["scene","INT. MODEST PARIS APARTMENT - DAY"],["action","MATILDA LOISEL sits at a plain wooden table, dreaming of a life of luxury she does not have."],["character","HUSBAND"],["dialogue","Look — an invitation to the Minister's grand party!"],["character","MATILDA"],["paren","sadly"],["dialogue","But I have no proper dress to wear."],["transition","CUT TO:"]]})]};}
+store.projects=store.projects.map(normalize);store.active=Math.min(store.active||0,store.projects.length-1);store.theme=store.theme||"light";
 var currentType="action",currentView="editor";
 var page=document.getElementById("page"),titleEl=document.getElementById("title");
 function proj(){return store.projects[store.active];}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
-function save(){try{localStorage.setItem("free-screenwriter",JSON.stringify(store));}catch(e){}renderProjects();renderStats();renderOutline();renderTitlePage();}
-function syncSilent(){var p=proj();p.title=titleEl.value;p.author=document.getElementById("author").value;p.contact=document.getElementById("contact").value;p.draftDate=document.getElementById("draftDate").value;p.els=[].map.call(page.children,function(el){return[typeOf(el),el.textContent];});}
-function sync(){syncSilent();save();if(currentView==="cards")renderCards();if(currentView==="characters")renderCharacters();}
+function save(){try{localStorage.setItem("free-screenwriter",JSON.stringify(store));}catch(e){}renderProjects();renderStats();renderOutline();renderTitlePage();renderPrintExtras();}
+function syncSilent(){var p=proj();p.title=titleEl.value;p.author=document.getElementById("author").value;p.contact=document.getElementById("contact").value;p.draftDate=document.getElementById("draftDate").value;var _h=document.getElementById("printHeaderInput");if(_h){p.header=_h.value;p.footer=document.getElementById("printFooterInput").value;p.watermark=document.getElementById("watermarkInput").value;p.sceneNumbers=document.getElementById("sceneNumbers").checked;}p.els=[].map.call(page.children,function(el){return[typeOf(el),el.textContent];});}
+function sync(){syncSilent();save();if(currentView==="cards")renderCards();if(currentView==="characters")renderCharacters();if(currentView==="breakdown")renderBreakdown();if(currentView==="visualize")renderVisualize();if(currentView==="plan")renderPlan();if(currentView==="shoot")renderShoot();}
 function showTab(name){document.querySelectorAll("nav button[data-tab]").forEach(function(b){b.classList.toggle("active",b.dataset.tab===name);});["write","features","pricing"].forEach(function(t){document.getElementById("tab-"+t).classList.toggle("hidden",t!==name);});window.scrollTo({top:0,behavior:"smooth"});}
 document.querySelectorAll("nav button[data-tab]").forEach(function(b){b.onclick=function(){showTab(b.dataset.tab);};});
-function showView(v){currentView=v;document.querySelectorAll("#viewBar button").forEach(function(b){b.classList.toggle("on",b.dataset.view===v);});["editor","cards","characters","notes","snapshots","find"].forEach(function(x){document.getElementById("view-"+x).classList.toggle("hidden",x!==v);});if(v==="cards")renderCards();if(v==="characters")renderCharacters();if(v==="notes")renderNotes();if(v==="snapshots")renderSnapshots();}
+function showView(v){currentView=v;document.querySelectorAll("#viewBar button").forEach(function(b){b.classList.toggle("on",b.dataset.view===v);});["editor","cards","characters","notes","snapshots","find","breakdown","visualize","plan","shoot"].forEach(function(x){document.getElementById("view-"+x).classList.toggle("hidden",x!==v);});if(v==="cards")renderCards();if(v==="characters")renderCharacters();if(v==="notes")renderNotes();if(v==="snapshots")renderSnapshots();if(v==="breakdown")renderBreakdown();if(v==="visualize")renderVisualize();if(v==="plan")renderPlan();if(v==="shoot")renderShoot();var mod={editor:"write",cards:"write",characters:"write",notes:"write",snapshots:"write",find:"write",breakdown:"breakdown",visualize:"visualize",plan:"plan",shoot:"shoot"}[v];document.querySelectorAll("#moduleBar button").forEach(function(b){b.classList.toggle("on",b.dataset.module===mod);});}
+function showModule(m){showTab("write");showView(m==="write"?"editor":m);document.getElementById("workspace").scrollIntoView({behavior:"smooth"});}
 function toggleTheme(){store.theme=store.theme==="light"?"dark":"light";applyTheme();save();}
 function applyTheme(){document.body.classList.toggle("light",store.theme==="light");document.getElementById("themeBtn").textContent=store.theme==="light"?"Dark editor":"Light editor";}
 function renderToolbar(){document.getElementById("toolbar").innerHTML=TYPES.map(function(x){return'<button class="'+(x[0]===currentType?"on":"")+'" onclick="setType(\''+x[0]+'\')">'+x[1]+"</button>";}).join("");}
@@ -218,7 +392,7 @@ function knownCharacters(){var s={};proj().els.forEach(function(e){if(e[0]==="ch
 function knownLocations(){var s={};proj().els.forEach(function(e){if(e[0]==="scene"){var m=e[1].replace(/^(INT\.|EXT\.|INT\/EXT\.|SFX:)\s*/i,"").split(" - ")[0].trim();if(m)s[m.toUpperCase()]=1;}});return Object.keys(s).sort();}
 function renderSuggest(){var box=document.getElementById("suggest");var el=document.activeElement;box.innerHTML="";if(!el||!el.classList||!el.classList.contains("el"))return;var t=typeOf(el);var list=t==="character"?knownCharacters():(t==="scene"?knownLocations():[]);var cur=el.textContent.trim().toUpperCase();
  list.filter(function(x){return x!==cur&&(!cur||x.indexOf(cur.replace(/^(INT\.|EXT\.)\s*/,""))===0);}).slice(0,8).forEach(function(x){var b=document.createElement("button");b.className="chip";b.textContent=x;b.onclick=function(){el.textContent=t==="scene"?(cur.indexOf("EXT")===0?"EXT. ":"INT. ")+x:x;sync();el.focus();placeEnd(el);};box.appendChild(b);});}
-function render(){var p=proj();titleEl.value=p.title;document.getElementById("author").value=p.author;document.getElementById("contact").value=p.contact;document.getElementById("draftDate").value=p.draftDate;page.innerHTML="";p.els.forEach(function(e){page.appendChild(makeEl(e[0],e[1]));});renderToolbar();renderProjects();renderStats();renderOutline();renderTitlePage();renderCards();renderCharacters();renderNotes();renderSnapshots();}
+function render(){var p=proj();titleEl.value=p.title;document.getElementById("author").value=p.author;document.getElementById("contact").value=p.contact;document.getElementById("draftDate").value=p.draftDate;document.getElementById("printHeaderInput").value=p.header||"";document.getElementById("printFooterInput").value=p.footer||"";document.getElementById("watermarkInput").value=p.watermark||"";document.getElementById("sceneNumbers").checked=p.sceneNumbers!==false;page.innerHTML="";p.els.forEach(function(e){page.appendChild(makeEl(e[0],e[1]));});renderToolbar();renderProjects();renderStats();renderOutline();renderTitlePage();renderCards();renderCharacters();renderNotes();renderSnapshots();renderBreakdown();renderVisualize();renderPlan();renderShoot();renderPrintExtras();}
 function renderProjects(){document.getElementById("projects").innerHTML=store.projects.map(function(p,i){return'<button class="project '+(i===store.active?"active":"")+'" onclick="openProject('+i+')">'+esc(p.title||"Untitled")+'<br><small class="muted">'+esc((TEMPLATES[p.template]||{}).label||"Script")+"</small></button>";}).join("");}
 function openProject(i){syncSilent();store.active=i;save();render();}
 function newProject(){syncSilent();var t=document.getElementById("templateSel").value;store.projects.push(blankProject(t));store.active=store.projects.length-1;save();render();showView("editor");}
@@ -226,7 +400,7 @@ function renameProject(){var n=prompt("Project title",proj().title);if(n){proj()
 function duplicateProject(){syncSilent();var copy=normalize(JSON.parse(JSON.stringify(proj())));copy.title=copy.title+" (copy)";store.projects.push(copy);store.active=store.projects.length-1;save();render();}
 function deleteProject(){if(store.projects.length<=1){alert("Keep at least one project.");return;}if(!confirm('Delete "'+proj().title+'"?'))return;store.projects.splice(store.active,1);store.active=0;save();render();}
 function scenes(){var out=[],cur=null;proj().els.forEach(function(e){if(e[0]==="scene"){cur={heading:e[1],lines:[]};out.push(cur);}else if(cur){cur.lines.push(e);}});return out;}
-function renderOutline(){var s=scenes().filter(function(x){return x.heading.trim();});document.getElementById("outline").innerHTML=s.length?s.map(function(x,i){return"<div>"+(i+1)+". "+esc(x.heading)+"</div>";}).join(""):"Scene headings will appear here.";}
+function renderOutline(){var s=scenes().filter(function(x){return x.heading.trim();});document.getElementById("outline").innerHTML=s.length?s.map(function(x,i){return"<div>"+(proj().sceneNumbers===false?"":(i+1)+". ")+esc(x.heading)+"</div>";}).join(""):"Scene headings will appear here.";}
 function renderCards(){var s=scenes();var board=document.getElementById("board");if(!s.length){board.innerHTML='<p class="muted">Add a scene heading and a card will appear here.</p>';return;}
  board.innerHTML=s.map(function(sc,i){var first=sc.lines.filter(function(l){return l[1].trim();}).slice(0,2).map(function(l){return esc(l[1]);}).join("<br>");return'<div class="indexcard"><h4>'+(i+1)+". "+esc(sc.heading||"Untitled scene")+"</h4><p>"+(first||"")+'</p><label>Card note</label><textarea data-card="'+i+'" placeholder="What happens in this scene?">'+esc(proj().cardNotes[i]||"")+"</textarea></div>";}).join("");
  board.querySelectorAll("textarea").forEach(function(ta){ta.addEventListener("input",function(){proj().cardNotes[ta.dataset.card]=ta.value;save();});});}
@@ -264,11 +438,34 @@ document.getElementById("file").addEventListener("change",function(e){var f=e.ta
  if(/\.json$/i.test(f.name)){try{var data=JSON.parse(text);var p=normalize(data.project||data);store.projects.push(p);}catch(err){alert("That JSON file could not be read.");return;}}
  else{var els=text.split(/\n\s*\n/).filter(function(x){return x.trim();}).map(function(part){var x=part.trim();return[/^(INT|EXT)[\.\/]/i.test(x)?"scene":"action",x];});store.projects.push(normalize({title:f.name.replace(/\.(txt|fountain)$/i,""),els:els}));}
  store.active=store.projects.length-1;save();render();});});
-["author","contact","draftDate"].forEach(function(id){document.getElementById(id).addEventListener("input",sync);});
+["author","contact","draftDate","printHeaderInput","printFooterInput","watermarkInput","sceneNumbers"].forEach(function(id){document.getElementById(id).addEventListener("input",sync);});
 titleEl.addEventListener("input",sync);
 document.getElementById("templateSel").innerHTML=Object.keys(TEMPLATES).map(function(k){return'<option value="'+k+'">'+TEMPLATES[k].label+"</option>";}).join("");
-document.getElementById("featureGrid").innerHTML=FEATURES.map(function(f){return'<div class="card"><h3><span class="check">✓</span> '+esc(f)+'</h3><p class="muted">Included free for everyone.</p></div>';}).join("");
+
+function sceneMeta(){return scenes().map(function(sc,i){var h=sc.heading||"";var m=h.match(/^\s*(INT\.?\/EXT\.?|INT\.?|EXT\.?|SFX:?)?\s*(.*?)\s*(?:-\s*(DAY|NIGHT|MORNING|EVENING|AFTERNOON|DUSK|DAWN|LATER|CONTINUOUS))?\s*$/i);var chars={};var words=h.split(/\s+/).filter(Boolean).length;sc.lines.forEach(function(e){words+=e[1].split(/\s+/).filter(Boolean).length;if(e[0]==="character"&&e[1].trim())chars[e[1].trim().toUpperCase()]=1;});return{index:i,heading:h,intext:(m&&m[1]?m[1].toUpperCase().replace(/\.$/,""):"—"),location:(m&&m[2]?m[2].trim():"—")||"—",daynight:(m&&m[3]?m[3].toUpperCase():"—"),characters:Object.keys(chars),pages:Math.max(0.1,Math.round(words/200*10)/10)};});}
+function csvCell(v){return'"'+String(v==null?"":v).replace(/"/g,'""')+'"';}
+function downloadCsv(name,rows){download(name,rows.map(function(r){return r.map(csvCell).join(",");}).join("\n"),"text/csv");}
+function renderBreakdown(){var body=document.getElementById("breakdownBody");if(!body)return;var meta=sceneMeta();body.innerHTML=meta.length?meta.map(function(x){return"<tr><td>"+(proj().sceneNumbers===false?"—":x.index+1)+"</td><td><b>"+esc(x.heading)+"</b></td><td>"+esc(x.intext)+"</td><td>"+esc(x.location)+"</td><td>"+esc(x.daynight)+"</td><td>"+esc(x.characters.join(", ")||"—")+"</td><td>"+x.pages+"</td><td><input value=\""+esc(proj().breakdownNotes[x.index]||"")+"\" placeholder=\"Props, wardrobe, VFX…\" onchange=\"setBreakdown("+x.index+",this.value)\"></td></tr>";}).join(""):'<tr><td colspan="8" class="muted">Add scene headings to generate a breakdown.</td></tr>';}
+function setBreakdown(i,v){proj().breakdownNotes[i]=v;save();}
+function exportBreakdownCsv(){var rows=[["Scene","Heading","INT/EXT","Location","Day/Night","Characters","Pages","Props/Notes"]];sceneMeta().forEach(function(x){rows.push([x.index+1,x.heading,x.intext,x.location,x.daynight,x.characters.join("; "),x.pages,proj().breakdownNotes[x.index]||""]);});downloadCsv((proj().title||"production")+"-breakdown.csv",rows);}
+function ensureShots(i){if(!Array.isArray(proj().shots[i])||!proj().shots[i].length)proj().shots[i]=[{desc:"Establishing shot",size:"Wide",move:"Static"}];return proj().shots[i];}
+function renderVisualize(){var box=document.getElementById("shotBoard");if(!box)return;var meta=sceneMeta();var sizes=["Extreme wide","Wide","Medium wide","Medium","Medium close-up","Close-up","Extreme close-up","Insert","Over-the-shoulder","POV"];box.innerHTML=meta.length?meta.map(function(x){var shots=ensureShots(x.index);return"<h4>"+(proj().sceneNumbers===false?"":"Scene "+(x.index+1)+" · ")+esc(x.heading)+"</h4><div class=\"shotgrid\">"+shots.map(function(sh,j){return"<div class=\"shot\"><div class=\"frame\">"+esc(sh.size||"Shot")+"<br><small>"+esc(x.location)+"</small></div><label>Shot description</label><textarea rows=\"2\" onchange=\"updateShot("+x.index+","+j+",'desc',this.value)\">"+esc(sh.desc||"")+"</textarea><label>Shot size</label><select onchange=\"updateShot("+x.index+","+j+",'size',this.value)\">"+sizes.map(function(z){return"<option "+(z===sh.size?"selected":"")+">"+z+"</option>";}).join("")+"</select><label>Camera movement</label><input value=\""+esc(sh.move||"")+"\" placeholder=\"Static, pan, dolly, handheld…\" onchange=\"updateShot("+x.index+","+j+",'move',this.value)\"><div class=\"toolbar\"><button onclick=\"deleteShot("+x.index+","+j+")\">Delete shot</button></div></div>";}).join("")+"</div><div class=\"toolbar\"><button onclick=\"addShot("+x.index+")\">+ Add shot to scene</button></div>";}).join(""):'<p class="muted">Add scene headings to plan shots.</p>';}
+function updateShot(i,j,f,v){ensureShots(i)[j][f]=v;save();}
+function addShot(i){ensureShots(i).push({desc:"New shot",size:"Medium",move:"Static"});save();renderVisualize();}
+function deleteShot(i,j){ensureShots(i).splice(j,1);save();renderVisualize();}
+function scheduleOrder(){var n=scenes().length;var order=(proj().scheduleOrder||[]).filter(function(i){return i>=0&&i<n;});for(var i=0;i<n;i++)if(order.indexOf(i)<0)order.push(i);proj().scheduleOrder=order;return order;}
+function renderPlan(){var box=document.getElementById("scheduleList");if(!box)return;var meta=sceneMeta();var order=scheduleOrder();var groups={};meta.forEach(function(x){groups[x.location]=(groups[x.location]||0)+1;});document.getElementById("locationSummary").innerHTML="<p class=\"muted\"><b>Locations:</b> "+Object.keys(groups).map(function(k){return esc(k)+" ("+groups[k]+" scene"+(groups[k]>1?"s":"")+")";}).join(" · ")+"</p>";box.innerHTML=order.length?order.map(function(si,pos){var x=meta[si];return"<div class=\"schedrow\"><b>"+(pos+1)+"</b><div class=\"grow\"><b>"+esc(x.heading)+"</b><br><small class=\"muted\">"+esc(x.location)+" · "+esc(x.daynight)+" · "+x.pages+" pages · "+esc(x.characters.join(", ")||"No dialogue")+"</small></div><label>Shoot day <input value=\""+esc(proj().scheduleDays[si]||"")+"\" placeholder=\"Day 1\" onchange=\"setShootDay("+si+",this.value)\"></label><button class=\"chip\" onclick=\"moveSchedule("+pos+",-1)\">↑</button><button class=\"chip\" onclick=\"moveSchedule("+pos+",1)\">↓</button></div>";}).join(""):'<p class="muted">Add scenes to build a schedule.</p>';}
+function setShootDay(i,v){proj().scheduleDays[i]=v;save();}
+function moveSchedule(pos,dir){var order=scheduleOrder();var n=pos+dir;if(n<0||n>=order.length)return;var t=order[pos];order[pos]=order[n];order[n]=t;proj().scheduleOrder=order;save();renderPlan();}
+function resetSchedule(){proj().scheduleOrder=[];save();renderPlan();}
+function exportScheduleCsv(){var meta=sceneMeta();var rows=[["Shoot order","Scene","Heading","Location","Day/Night","Characters","Pages","Shoot day"]];scheduleOrder().forEach(function(si,pos){var x=meta[si];rows.push([pos+1,si+1,x.heading,x.location,x.daynight,x.characters.join("; "),x.pages,proj().scheduleDays[si]||""]);});downloadCsv((proj().title||"production")+"-schedule.csv",rows);}
+function callSheetData(){var cs=proj().callSheet||{};return{date:document.getElementById("csDate")?document.getElementById("csDate").value:(cs.date||""),time:document.getElementById("csTime")?document.getElementById("csTime").value:(cs.time||""),location:document.getElementById("csLocation")?document.getElementById("csLocation").value:(cs.location||""),notes:document.getElementById("csNotes")?document.getElementById("csNotes").value:(cs.notes||"")};}
+function renderShoot(){var box=document.getElementById("callSheetPreview");if(!box)return;var cs=proj().callSheet||{};["csDate","csTime","csLocation","csNotes"].forEach(function(id){var el=document.getElementById(id);var key={csDate:"date",csTime:"time",csLocation:"location",csNotes:"notes"}[id];if(document.activeElement!==el)el.value=cs[key]||"";el.onchange=function(){proj().callSheet=callSheetData();save();renderShoot();};});var meta=sceneMeta();var order=scheduleOrder();box.innerHTML="<div class=\"card\"><h3>Call sheet — "+esc(proj().title)+"</h3><p><b>Date:</b> "+esc(cs.date||"TBC")+" &nbsp; <b>Call:</b> "+esc(cs.time||"TBC")+"<br><b>Location:</b> "+esc(cs.location||"TBC")+"</p><p><b>Scenes:</b></p>"+(order.length?order.map(function(si,pos){return"<div>"+(pos+1)+". "+esc(meta[si].heading)+(proj().scheduleDays[si]?" <span class=\"muted\">("+esc(proj().scheduleDays[si])+")</span>":"")+"</div>";}).join(""):"<p class=\"muted\">No scenes yet.</p>")+"<p><b>Cast:</b> "+esc(knownCharacters().join(", ")||"—")+"</p>"+(cs.notes?"<p><b>Notes:</b> "+esc(cs.notes)+"</p>":"")+"</div>";}
+function exportCallSheet(fmt){proj().callSheet=callSheetData();save();var cs=proj().callSheet;var meta=sceneMeta();var lines=["CALL SHEET — "+proj().title,"Date: "+(cs.date||"TBC"),"General call: "+(cs.time||"TBC"),"Location: "+(cs.location||"TBC"),"","Scenes:"];scheduleOrder().forEach(function(si,pos){lines.push((pos+1)+". "+meta[si].heading+(proj().scheduleDays[si]?" ("+proj().scheduleDays[si]+")":""));});lines.push("","Cast: "+(knownCharacters().join(", ")||"—"));if(cs.notes)lines.push("","Notes: "+cs.notes);if(fmt==="html"){download((proj().title||"production")+"-call-sheet.html","<!doctype html><html><head><meta charset=utf-8><title>Call Sheet</title></head><body style=\"font-family:Arial,sans-serif;max-width:760px;margin:40px auto;line-height:1.6\"><pre style=\"white-space:pre-wrap;font-family:inherit\">"+esc(lines.join("\n"))+"</pre></body></html>","text/html");}else download((proj().title||"production")+"-call-sheet.txt",lines.join("\n"));}
+function renderPrintExtras(){var p=proj();var h=document.getElementById("printHeader");if(h)h.textContent=p.header||"";var f=document.getElementById("printFooter");if(f)f.textContent=p.footer||"";var w=document.getElementById("watermark");if(w)w.textContent=p.watermark||"";}
+var ICONS=["▦","▤","✎","▧","◉","✉","↺","⌕","▣","🔗","◐","◷","⌁","⧉","⇩","⇪","⎙","✓","∞"];document.getElementById("featureGrid").innerHTML=FEATURES.map(function(f,i){return'<div class="feature"><div class="icon">'+ICONS[i%ICONS.length]+'</div><h3>'+esc(f)+'</h3><p>Included free for everyone — no upgrade needed.</p></div>';}).join("");
 document.getElementById("freeList").innerHTML=FEATURES.map(function(f){return'<li><span class="check">✓</span> '+esc(f)+"</li>";}).join("");
+function startWriting(){["write","features","pricing"].forEach(function(t){document.getElementById("tab-"+t).classList.toggle("hidden",t!=="write");});document.querySelectorAll("nav button[data-tab]").forEach(function(b){b.classList.toggle("active",b.dataset.tab==="write");});document.getElementById("workspace").scrollIntoView({behavior:"smooth"});setTimeout(function(){var f=document.querySelector("#page .el");if(f){f.focus();placeEnd(f);}},500);}
 loadFromHash();applyTheme();render();save();
 </script>
 </body>

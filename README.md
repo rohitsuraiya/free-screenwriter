@@ -28,6 +28,14 @@ Repository: https://github.com/rohitsuraiya/free-screenwriter
 - Works on phone, tablet and desktop
 - No account, no watermark, no page limit, no external dependencies — one static HTML file
 
+## Production suite (also free)
+
+- **Breakdown** — auto-generated scene table (INT/EXT, location, day/night, characters, page estimate) with editable props/notes and CSV export
+- **Visualize** — storyboard / shot list per scene with shot size and camera movement
+- **Plan** — shooting schedule with reorder, shoot days, location grouping and CSV export
+- **Shoot** — call sheet generator with print and txt/HTML export
+- Scene numbering toggle, print header/footer and optional print watermark
+
 ## Pricing
 
 | Plan | Price | Features |
