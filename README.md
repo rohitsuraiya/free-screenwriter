@@ -2,19 +2,31 @@
 
 A free, open-source screenwriting web app. **Every feature is free for everyone** — there is no premium tier, no trial and no locked tools.
 
+Live site: https://rohitsuraiya.github.io/free-screenwriter/
+Repository: https://github.com/rohitsuraiya/free-screenwriter
+
 ## Features (all free)
 
-- Unlimited projects
+- Unlimited projects — create, rename, duplicate and delete
+- Templates: feature film, short film, TV episode, stage play, audio drama / podcast, and comic
 - Industry screenplay formatting: scene headings, action, character, dialogue, parentheticals, transitions, centered text
+- Keyboard flow: **Enter** for the next element, **Tab** to change element type
+- Character and location autocomplete suggestions from your own script
+- Index-card outline board generated from scenes, with editable card notes
+- Characters panel auto-extracted from cues, with dialogue line and word counts
+- Notes and comments per project
+- Revision snapshots: save named snapshots, restore (with a safety copy), delete
+- Find and replace across the script
+- Title page fields — author, contact, draft date — included in print and exports
+- Share by link: the script is encoded in the URL hash; opening the link loads it as a new project
+- Light and dark editor themes
+- Word count, page count and runtime estimate (about one page per minute)
+- Export to `.txt`, Fountain (`.fountain`), standalone HTML, and JSON backup
+- Import `.txt`, Fountain and JSON files
+- Print / Save as PDF with a title page
 - Auto-save in the browser (localStorage)
-- Scene outline
-- Word, page, scene and character statistics
-- Export to `.txt` and Fountain (`.fountain`)
-- Print / Save as PDF
-- Import `.txt` and Fountain files
-- Keyboard shortcuts: **Enter** for the next element, **Tab** to change element type
 - Works on phone, tablet and desktop
-- No account, no watermark, no page limit
+- No account, no watermark, no page limit, no external dependencies — one static HTML file
 
 ## Pricing
 
@@ -42,4 +54,4 @@ The site will be public at `https://<username>.github.io/free-screenwriter/`.
 
 MIT — see [LICENSE](LICENSE).
 
-> Free Screenwriter is an original project and is not affiliated with WriterDuet.
+> Free Screenwriter is an original project with original code, branding and design. It is not affiliated with WriterDuet.
