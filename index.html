@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Screenwriter — Write scripts free, forever</title>
+<meta name="description" content="A free, open-source screenwriting app. Every feature is free for everyone: unlimited projects, formatting, outline, export and more.">
+<style>
+:root{--bg:#0f1115;--panel:#171b22;--panel2:#1e242e;--text:#eef1f6;--muted:#9aa6b8;--accent:#f5c518;--accent2:#4cc38a;--border:#2a323f;--page:#fffdf5;--ink:#191919}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
+a{color:inherit}header{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:20px;padding:14px 22px;background:rgba(15,17,21,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.logo{font-weight:800;font-size:20px}.logo span{color:var(--accent)}
+nav{display:flex;gap:8px;margin-left:auto}nav button,.btn{background:transparent;color:var(--text);border:1px solid transparent;padding:9px 14px;border-radius:999px;cursor:pointer;font-weight:600}
+nav button.active{background:var(--panel2);border-color:var(--border)}
+.btn.primary{background:var(--accent);color:#111}.btn.ghost{border-color:var(--border)}
+main{max-width:1180px;margin:0 auto;padding:28px 20px 70px}
+.hero{text-align:center;padding:44px 10px 28px}.hero h1{font-size:clamp(34px,6vw,62px);line-height:1.05;margin:0 0 14px}.hero p{color:var(--muted);font-size:19px;max-width:720px;margin:0 auto 22px}
+.badge{display:inline-block;background:rgba(76,195,138,.15);color:var(--accent2);border:1px solid rgba(76,195,138,.4);padding:6px 12px;border-radius:999px;font-weight:700;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:250px 1fr;gap:18px;align-items:start}@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:18px}
+.card h3{margin-top:0}.muted{color:var(--muted)}
+.project{display:block;width:100%;text-align:left;background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:11px 12px;margin:8px 0;cursor:pointer}
+.project.active{border-color:var(--accent)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.toolbar button{background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:8px 11px;cursor:pointer;font-weight:600}
+.toolbar button.on{border-color:var(--accent);color:var(--accent)}
+#title{width:100%;background:transparent;border:0;color:var(--text);font-size:26px;font-weight:800;padding:4px 0 12px;outline:none}
+.page{background:var(--page);color:var(--ink);border-radius:8px;padding:54px 64px;min-height:640px;font-family:"Courier Prime",Courier,monospace;font-size:16px;line-height:1.45;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+@media(max-width:640px){.page{padding:30px 22px}}
+.el{outline:none;white-space:pre-wrap;min-height:1.45em;margin:0 0 14px}
+.el:empty:before{content:attr(data-ph);color:#aaa}
+.scene{font-weight:700;text-transform:uppercase}.character{text-align:center;text-transform:uppercase;margin-bottom:2px;width:60%;margin-left:20%}
+.dialogue{width:72%;margin-left:14%;margin-bottom:14px}.paren{text-align:center;width:50%;margin-left:25%;margin-bottom:2px}
+.transition{text-align:right;text-transform:uppercase}.center{text-align:center}
+.stats{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:14px;margin-top:12px}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:22px}
+.price-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;max-width:860px;margin:26px auto}
+.price{text-align:center;padding:30px 24px}.price .amount{font-size:58px;font-weight:900}.price ul{text-align:left;line-height:2;padding-left:22px}
+.check{color:var(--accent2);font-weight:800}
+.hidden{display:none}footer{text-align:center;color:var(--muted);padding:30px;border-top:1px solid var(--border)}
+@media print{header,.toolbar,.side,.stats,.hero{display:none!important}body{background:#fff}main{padding:0}.grid{display:block}.page{box-shadow:none;border-radius:0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Free<span>Screenwriter</span></div>
+  <nav>
+    <button data-tab="write" class="active">Write</button>
+    <button data-tab="features">Features</button>
+    <button data-tab="pricing">Pricing</button>
+  </nav>
+</header>
+<main>
+  <section id="tab-write">
+    <div class="hero">
+      <div class="badge">100% free · All features unlocked · No account needed</div>
+      <h1>Write your screenplay.<br>Pay nothing. Ever.</h1>
+      <p>Industry-style formatting, unlimited projects, outline, statistics and export — free for everyone, with no locked features.</p>
+      <button class="btn primary" onclick="document.getElementById('page').scrollIntoView({behavior:'smooth'})">Start writing</button>
+      <button class="btn ghost" onclick="showTab('pricing')">See pricing</button>
+    </div>
+    <div class="grid">
+      <aside class="card side">
+        <h3>Your projects</h3>
+        <div id="projects"></div>
+        <button class="btn primary" style="width:100%" onclick="newProject()">+ New project</button>
+        <h3 style="margin-top:24px">Outline</h3>
+        <div id="outline" class="muted">Scene headings will appear here.</div>
+      </aside>
+      <section class="card">
+        <input id="title" value="Untitled Screenplay" aria-label="Screenplay title">
+        <div class="toolbar" id="toolbar"></div>
+        <div class="page" id="page"></div>
+        <div class="stats" id="stats"></div>
+        <div class="toolbar" style="margin-top:14px">
+          <button onclick="exportText()">Export .txt</button>
+          <button onclick="exportFountain()">Export .fountain</button>
+          <button onclick="window.print()">Print / Save PDF</button>
+          <button onclick="importFile()">Import .txt / .fountain</button>
+          <input type="file" id="file" accept=".txt,.fountain" class="hidden">
+        </div>
+        <p class="muted">Tip: press <b>Enter</b> for the next element, <b>Tab</b> to change element type. Your work auto-saves in this browser.</p>
+      </section>
+    </div>
+  </section>
+
+  <section id="tab-features" class="hidden">
+    <div class="hero"><h1>Every feature. Free.</h1><p>No premium tier, no trial, no locked tools.</p></div>
+    <div class="features" id="featureGrid"></div>
+  </section>
+
+  <section id="tab-pricing" class="hidden">
+    <div class="hero">
+      <div class="badge">Pricing</div>
+      <h1>Free. For everyone.</h1>
+      <p>There is only one plan, and it includes everything.</p>
+    </div>
+    <div class="price-wrap">
+      <div class="card price">
+        <h3>Free</h3>
+        <div class="amount">$0</div>
+        <p class="muted">forever · no credit card</p>
+        <ul id="freeList"></ul>
+        <button class="btn primary" onclick="showTab('write')">Start writing free</button>
+      </div>
+      <div class="card price">
+        <h3>Premium</h3>
+        <div class="amount">$0</div>
+        <p class="muted">also free — because everything is unlocked</p>
+        <ul>
+          <li><span class="check">✓</span> Same as Free</li>
+          <li><span class="check">✓</span> Nothing extra to buy</li>
+          <li><span class="check">✓</span> No upsells, ever</li>
+        </ul>
+        <button class="btn ghost" onclick="showTab('write')">Use all features</button>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>Free Screenwriter — an original, open-source project. Not affiliated with WriterDuet.</footer>
+<script>
+const TYPES=[["scene","Scene Heading"],["action","Action"],["character","Character"],["dialogue","Dialogue"],["paren","Parenthetical"],["transition","Transition"],["center","Centered"]];
+const NEXT={scene:"action",action:"action",character:"dialogue",dialogue:"action",paren:"dialogue",transition:"scene",center:"action"};
+const FEATURES=["Unlimited projects","Industry screenplay formatting","Scene headings, character, dialogue, parentheticals and transitions","Auto-save in your browser","Scene outline","Word, page and dialogue statistics","Export to .txt and Fountain","Print / Save as PDF","Import .txt and Fountain files","Keyboard shortcuts (Enter / Tab)","Works on phone, tablet and desktop","No account, no watermark, no page limit"];
+let store=JSON.parse(localStorage.getItem("free-screenwriter")||"null")||{active:0,projects:[{title:"The Necklace",els:[
+["scene","INT. MODEST PARIS APARTMENT - DAY"],
+["action","MATILDA LOISEL sits at a plain wooden table, dreaming of a life of luxury she does not have."],
+["character","HUSBAND"],["dialogue","Look — an invitation to the Minister's grand party!"],
+["character","MATILDA"],["paren","sadly"],["dialogue","But I have no proper dress to wear."],
+["transition","CUT TO:"]]}]};
+let currentType="action";
+const page=document.getElementById("page"),titleEl=document.getElementById("title");
+function save(){localStorage.setItem("free-screenwriter",JSON.stringify(store));renderProjects();renderStats();renderOutline();}
+function proj(){return store.projects[store.active]}
+function showTab(name){document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));["write","features","pricing"].forEach(t=>document.getElementById("tab-"+t).classList.toggle("hidden",t!==name));window.scrollTo({top:0,behavior:"smooth"});}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+function renderToolbar(){document.getElementById("toolbar").innerHTML=TYPES.map(([t,label])=>`<button data-t="${t}" class="${t===currentType?'on':''}" onclick="setType('${t}')">${label}</button>`).join("");}
+function setType(t){currentType=t;const el=document.activeElement;if(el&&el.classList.contains("el")){el.className="el "+t;sync();}renderToolbar();}
+function makeEl(type,text=""){const d=document.createElement("div");d.className="el "+type;d.contentEditable=true;d.dataset.ph=TYPES.find(x=>x[0]===type)[1]+"…";d.textContent=text;
+ d.addEventListener("focus",()=>{currentType=typeOf(d);renderToolbar();});
+ d.addEventListener("input",sync);
+ d.addEventListener("keydown",e=>{
+   if(e.key==="Enter"){e.preventDefault();const n=makeEl(NEXT[typeOf(d)]||"action");d.after(n);n.focus();sync();}
+   if(e.key==="Tab"){e.preventDefault();const i=TYPES.findIndex(x=>x[0]===typeOf(d));const t=TYPES[(i+(e.shiftKey?-1:1)+TYPES.length)%TYPES.length][0];d.className="el "+t;d.dataset.ph=TYPES.find(x=>x[0]===t)[1]+"…";currentType=t;renderToolbar();sync();}
+   if(e.key==="Backspace"&&!d.textContent&&page.children.length>1){e.preventDefault();const p=d.previousElementSibling;d.remove();if(p){p.focus();placeEnd(p);}sync();}
+ });return d;}
+function typeOf(el){return TYPES.map(x=>x[0]).find(t=>el.classList.contains(t))||"action"}
+function placeEnd(el){const r=document.createRange();r.selectNodeContents(el);r.collapse(false);const s=getSelection();s.removeAllRanges();s.addRange(r);}
+function sync(){proj().title=titleEl.value;proj().els=[...page.children].map(el=>[typeOf(el),el.textContent]);save();}
+function render(){titleEl.value=proj().title;page.innerHTML="";(proj().els.length?proj().els:[["scene",""]]).forEach(([t,txt])=>page.appendChild(makeEl(t,txt)));renderToolbar();renderProjects();renderStats();renderOutline();}
+function renderProjects(){document.getElementById("projects").innerHTML=store.projects.map((p,i)=>`<button class="project ${i===store.active?'active':''}" onclick="openProject(${i})">${escapeHtml(p.title||"Untitled")}</button>`).join("");}
+function openProject(i){syncSilent();store.active=i;save();render();}
+function syncSilent(){proj().title=titleEl.value;proj().els=[...page.children].map(el=>[typeOf(el),el.textContent]);}
+function newProject(){syncSilent();store.projects.push({title:"Untitled Screenplay",els:[["scene","INT. "],["action",""]]});store.active=store.projects.length-1;save();render();}
+function renderOutline(){const scenes=[...page.children].filter(el=>el.classList.contains("scene")&&el.textContent.trim());document.getElementById("outline").innerHTML=scenes.length?scenes.map((s,i)=>`<div>${i+1}. ${escapeHtml(s.textContent)}</div>`).join(""):"Scene headings will appear here.";}
+function renderStats(){const words=[...page.children].map(e=>e.textContent).join(" ").trim().split(/\s+/).filter(Boolean).length;const scenes=[...page.children].filter(e=>e.classList.contains("scene")).length;const chars=new Set([...page.children].filter(e=>e.classList.contains("character")).map(e=>e.textContent.trim().toUpperCase()).filter(Boolean)).size;
+ document.getElementById("stats").innerHTML=`<span>${words} words</span><span>≈ ${Math.max(1,Math.ceil(words/200))} pages</span><span>${scenes} scenes</span><span>${chars} characters</span><span>Auto-saved ✓</span>`;}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function download(name,text){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:"text/plain"}));a.download=name;a.click();URL.revokeObjectURL(a.href);}
+function scriptText(fountain){return [...page.children].map(el=>{const t=typeOf(el),x=el.textContent.trim();if(!x)return"";if(t==="character")return"\n"+x.toUpperCase();if(t==="dialogue")return x;if(t==="scene")return"\n"+x.toUpperCase()+"\n";if(t==="transition")return"\n"+x.toUpperCase()+"\n";return x+"\n";}).join("\n");}
+function exportText(){download((titleEl.value||"screenplay")+".txt",titleEl.value+"\n\n"+scriptText(false));}
+function exportFountain(){download((titleEl.value||"screenplay")+".fountain","Title: "+titleEl.value+"\n\n"+scriptText(true));}
+function importFile(){document.getElementById("file").click();}
+document.getElementById("file").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;const text=await f.text();store.projects.push({title:f.name.replace(/\.(txt|fountain)$/i,""),els:text.split(/\n\s*\n/).filter(Boolean).map(p=>[/^(INT|EXT)\./i.test(p.trim())?"scene":"action",p.trim()])});store.active=store.projects.length-1;save();render();});
+titleEl.addEventListener("input",sync);
+document.getElementById("featureGrid").innerHTML=FEATURES.map(f=>`<div class="card"><h3><span class="check">✓</span> ${f}</h3><p class="muted">Included free for everyone.</p></div>`).join("");
+document.getElementById("freeList").innerHTML=FEATURES.map(f=>`<li><span class="check">✓</span> ${f}</li>`).join("");
+render();
+</script>
+</body>
+</html>
